@@ -14,16 +14,17 @@ Práctica de la asignatura **Adquisición y Preparación de Datos** · Universid
 
 1. [Preguntas](#preguntas)
 2. [Cómo se mide el impacto](#cómo-se-mide-el-impacto)
-3. [Fuentes de datos](#fuentes-de-datos)
-4. [Flujo de trabajo](#flujo-de-trabajo)
-5. [Almacén de datos](#almacén-de-datos)
-6. [Limpieza y carga con Pentaho](#limpieza-y-carga-con-pentaho)
-7. [Datos enlazados (RDF)](#datos-enlazados-rdf)
-8. [Visualizaciones](#visualizaciones)
-9. [Estructura del repositorio](#estructura-del-repositorio)
-10. [Cómo reproducirlo](#cómo-reproducirlo)
-11. [Limitaciones y valores atípicos](#limitaciones-y-valores-atípicos)
-12. [Autoras, licencia y referencias](#autoras)
+3. [Resultados](#resultados)
+4. [Fuentes de datos](#fuentes-de-datos)
+5. [Flujo de trabajo](#flujo-de-trabajo)
+6. [Almacén de datos](#almacén-de-datos)
+7. [Limpieza y carga con Pentaho](#limpieza-y-carga-con-pentaho)
+8. [Datos enlazados (RDF)](#datos-enlazados-rdf)
+9. [Visualizaciones](#visualizaciones)
+10. [Estructura del repositorio](#estructura-del-repositorio)
+11. [Cómo reproducirlo](#cómo-reproducirlo)
+12. [Limitaciones y valores atípicos](#limitaciones-y-valores-atípicos)
+13. [Autoras, licencia y referencias](#autoras)
 
 ---
 
@@ -53,6 +54,19 @@ Comparar solo junio con mayo y julio no serviría en Alicante, porque en julio y
 playa. La ciudad de control descuenta ese efecto de temporada. La consulta está en
 [`etl/sql/consulta_impacto_did.sql`](etl/sql/consulta_impacto_did.sql).
 
+## Resultados
+
+Impacto en las **pernoctaciones hoteleras**: variación del mes de la fiesta respecto al mes anterior, en la
+ciudad sede menos en la de control. Se excluyen las ediciones afectadas por la COVID-19.
+
+| Fiesta | Ediciones | Variación en la sede | Variación en el control | Impacto atribuible |
+|---|:-:|:-:|:-:|:-:|
+| Fallas | 11 | +21,6 % | +18,1 % | **+3,6 pp** |
+| Hogueras | 10 | +3,7 % | −1,5 % | **+5,2 pp** |
+
+La ciudad de control es imprescindible: Alicante también crece un 18 % en marzo sin tener Fallas, por
+temporada. Sin restar ese efecto, todo el crecimiento se atribuiría a la fiesta.
+
 ## Fuentes de datos
 
 | Bloque | Fuente | Organismo | València | Alicante | Periodo | Granularidad | Licencia |
@@ -65,7 +79,7 @@ playa. La ciudad de control descuenta ese efecto de temporada. La consulta está
 | Registro de viviendas turísticas | [Registro de viviendas de uso turístico](https://dadesobertes.gva.es/es/dataset/tur-gestur-vt) | Generalitat Valenciana | Sí | Sí | Altas 1993 a 2026 | Vivienda | CC BY 4.0 |
 | Ciudades | [Wikidata](https://query.wikidata.org) (`Q8818`, `Q11959`) | Wikidata | Sí | Sí | Fecha de descarga | Ciudad | CC0 |
 | Ediciones de las fiestas | `eventos.csv`, elaboración propia | JCF, Federació de Fogueres, Ayto. de Alicante, DOGV | Sí | Sí | 2015 a 2026 | Edición anual | CC BY 4.0 |
-| Incidencias | `incidencias.csv`, elaboración propia | Fuentes citadas en cada fila | Sí | Sí | 2015 a 2026 | Periodo | CC BY 4.0 |
+| Incidencias | `incidencias.csv`, elaboración propia | BOE, FGV y prensa (ver `etl/README_ETL.md`) | Sí | Sí | 2015 a 2026 | Periodo | CC BY 4.0 |
 
 Todos los ficheros se descargaron el 5 de noviembre de 2026. En
 [`datos/raw/registro_datos.csv`](datos/raw/registro_datos.csv) están, para cada fichero, la URL de origen,
@@ -83,7 +97,7 @@ las tablas del INE. Las fiestas también se enlazan con Wikidata: Fallas es `Q11
 flowchart LR
     A[Fuentes oficiales<br/>INE · Eurostat · GVA · Wikidata] --> B[datos/raw]
     B --> C[Pentaho PDI<br/>T01–T11 + J00]
-    C --> D[datos/procesados<br/>CSV limpios]
+    C --> D[datos/clean<br/>CSV limpios]
     C --> E[(MySQL<br/>db_eventos)]
     D --> F[Python + rdflib<br/>schema.org]
     F --> G[rdf/*.ttl<br/>enlazado con Wikidata]
@@ -112,7 +126,7 @@ Diseño conceptual, lógico y físico en [`almacen/`](almacen/). Script de creac
 
 ## Limpieza y carga con Pentaho
 
-Hay 11 transformaciones y un job (`J00`) que las ejecuta en orden en Pentaho Data Integration. Con ellas se
+Hay 11 transformaciones y un job (`J00_etl_completo.kjb`) que las ejecuta en orden en Pentaho Data Integration. Con ellas se
 cubren todas las tareas obligatorias del apartado:
 
 - **Corregir errores**: formatos numéricos del INE (miles con punto, decimales con coma), codificaciones
@@ -125,7 +139,12 @@ cubren todas las tareas obligatorias del apartado:
 - **Valores atípicos**: detección y tratamiento, con las incidencias conocidas como explicación.
 - **Validación**: rangos del grado de ocupación, huecos en las series e integridad referencial antes de cargar.
 
-Detalle de cada transformación en [`etl/README_ETL.md`](etl/README_ETL.md).
+Para comprobar que Pentaho funciona bien, la misma limpieza está hecha también en Python
+(`etl/python/etl_referencia.py`). El script `comparar_con_pentaho.py` compara las dos salidas fichero a
+fichero y los 17 ficheros coinciden.
+
+Detalle de cada transformación, de las decisiones y de qué paso cumple cada requisito del enunciado en
+[`etl/README_ETL.md`](etl/README_ETL.md).
 
 ## Datos enlazados (RDF)
 
@@ -151,12 +170,19 @@ Código y capturas en [`visualizaciones/`](visualizaciones/).
 
 ```
 ├── datos/
-│   ├── raw/                 Datos originales, tal como se descargaron
+│   ├── raw/                 Datos originales, tal como se descargaron (no se modifican)
 │   │   └── registro_datos.csv   Inventario de fuentes (URL, fecha, formato, licencia)
-│   └── procesados/          CSV limpios generados por Pentaho
+│   ├── clean/               Datos limpios que genera Pentaho (T01–T09)
+│   │   ├── errores/             Filas rechazadas durante la limpieza
+│   │   └── validacion/          Informes de calidad (T09)
+│   └── clean_python/        Los mismos datos limpios hechos con Python, para comparar
 ├── almacen/                 Apartado 3: diagramas conceptual y lógico
-├── etl/                     Apartado 4: transformaciones (.ktr) y job (.kjb) de Pentaho
-│   └── sql/                 Diseño físico y consulta de impacto
+├── etl/                     Apartado 4
+│   ├── pentaho/                 Transformaciones T01–T11 y job J00
+│   ├── python/                  ETL de referencia y script de comparación
+│   ├── sql/                     Diseño físico, vaciado de tablas y consulta de impacto
+│   ├── capturas/                Capturas de la ejecución en Spoon
+│   └── README_ETL.md            Explicación detallada del ETL
 ├── rdf/                     Apartado 5: script de tripletas y ficheros .ttl
 ├── visualizaciones/         Apartado 6
 ├── memoria/                 Apartado 7: memoria en PDF
@@ -172,12 +198,14 @@ Código y capturas en [`visualizaciones/`](visualizaciones/).
 1. Clonar el repositorio.
 2. Crear la base de datos ejecutando `etl/sql/diseno_fisico.sql` (por ejemplo, desde MySQL Workbench).
 3. Copiar `mysql-connector-j-*.jar` en `data-integration/lib` y reiniciar Spoon.
-4. Abrir `etl/J00*.kjb` en Spoon, definir la variable `DB_PASS` con la contraseña de MySQL y ejecutar el job.
-5. Comprobar la carga con `etl/sql/consulta_impacto_did.sql`.
-6. Generar las tripletas:
+4. Abrir `etl/pentaho/J00_etl_completo.kjb` en Spoon y ejecutarlo con los parámetros `DB_PASS` (contraseña
+   de MySQL) y `CARGAR_DW = S`. Con `CARGAR_DW = N` solo genera los CSV de `datos/clean` sin tocar la base de datos.
+5. Comprobar la carga con `etl/sql/consulta_impacto_did.sql`: debe dar +3,6 pp en Fallas y +5,2 pp en Hogueras.
+6. Opcional: comprobar que Pentaho y Python dan lo mismo.
    ```bash
    pip install -r requirements.txt
-   python rdf/<script>.py
+   python etl/python/etl_referencia.py
+   python etl/python/comparar_con_pentaho.py
    ```
 
 Los datos originales ya están en `datos/raw/`. Si se quieren volver a descargar, las URL y los filtros de
@@ -188,12 +216,15 @@ cada fichero están en `registro_datos.csv`.
 - **COVID-19**: las Fallas de 2020 y las Hogueras de 2020 y 2021 se suspendieron. Las Fallas de 2021 se
   celebraron del 1 al 5 de septiembre, así que en marzo de 2021 no hubo fiesta. En el INE no hay datos
   hoteleros de mayo y junio de 2020.
+- **Meses atípicos**: se detectan 71 y 57 coinciden con una incidencia conocida. Los 14 restantes son el
+  verano de 2020 y junio–julio de 2021, con restricciones por la COVID-19 sin estado de alarma. Los atípicos
+  no se borran, porque son datos reales: se marcan y se cruzan con las incidencias.
 - **Transporte público de Alicante**: el INE no publica datos del TRAM d'Alacant ni del autobús urbano de
   Alicante en una tabla comparable. Por eso la movilidad de las dos ciudades solo se compara con el
   aeropuerto, y el metro y el autobús se analizan solo en València.
 - **Viviendas turísticas**: la estadística del INE no es mensual (13 mediciones), por lo que no sirve para
-  medir el efecto de un mes concreto. En el registro de la GVA aparecen 109 altas con fecha de 1993, que
-  probablemente es una fecha por defecto.
+  medir el efecto de un mes concreto. En el registro de la GVA aparecen 109 altas con fecha del 16/11/1993,
+  que probablemente es una fecha por defecto: se marcan como dudosas.
 - **Incidencias que alteran las series**: la DANA de octubre de 2024 afectó a Metrovalencia y en marzo de
   2026 hubo huelga en el metro.
 - **Eurostat**: falta enero de 2026 y aún no se han publicado los meses de julio a septiembre de 2026.
@@ -203,8 +234,8 @@ cada fichero están en `registro_datos.csv`.
 
 - Sama Al Adib
 - Carla Carreras Villarejo
+- Alba García Calvete
 - Jordi Cantó Cartagena
-- Alba García Calvete 
 
 ## Licencia
 
