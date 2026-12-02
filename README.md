@@ -170,13 +170,12 @@ Diseño y comprobaciones en [`rdf/README.md`](rdf/README.md).
 ## Visualizaciones
 
 El cuaderno [`visualizaciones/visualizaciones.ipynb`](visualizaciones/visualizaciones.ipynb) reutiliza los datos
-limpios y el RDF para responder a las preguntas. Cada gráfico se guarda en HTML interactivo y en PNG.
+limpios del apartado 4 para responder a las preguntas. Cada gráfico se guarda en HTML interactivo y en PNG.
 
 | | Visualización | Datos | Preguntas |
 |---|---|---|---|
 | V1 | [Impacto de cada edición: ciudad sede frente a ciudad de control](visualizaciones/v1_impacto_por_edicion.png) | `datos/clean` | 2 y 5 |
 | V2 | [Evolución mensual 2015–2026 con las fiestas y las incidencias](visualizaciones/v2_evolucion_mensual.png) | `datos/clean` | 1, 3 y 4 |
-| V3 | [Línea de tiempo de las ediciones, consultada con SPARQL](visualizaciones/v3_linea_tiempo_rdf.png) | `rdf/salida/fiestas.ttl` | 2 |
 
 ![Impacto de cada edición](visualizaciones/v1_impacto_por_edicion.png)
 
