@@ -8,6 +8,9 @@ con schema.org y los visualiza.
 
 Práctica de la asignatura **Adquisición y Preparación de Datos** · Universidad de Alicante · Curso 2026-27.
 
+[![Binder](https://mybinder.org/badge_logo.svg)](https://mybinder.org/v2/gh/Sama14b/trabajo_datos/HEAD?labpath=visualizaciones%2Fvisualizaciones.ipynb)
+Abre el cuaderno de visualizaciones en la nube, sin instalar nada (puede tardar unos minutos en cargar).
+
 ---
 
 ## Índice
@@ -152,19 +155,35 @@ Los datos limpios se transforman a tripletas con [schema.org](https://schema.org
 
 | Recurso | Clase | Enlace externo |
 |---|---|---|
-| Fiesta y cada una de sus ediciones | `schema:Event` (con `superEvent`, `startDate`, `endDate` y `eventStatus` para las suspendidas) | `owl:sameAs` → Wikidata |
+| Fiesta y cada una de sus ediciones | `schema:Festival` (con `superEvent`, `startDate`, `endDate` y `eventStatus`: celebrada, suspendida o trasladada) | `owl:sameAs` → Wikidata |
 | Ciudad | `schema:City` (con `geo` y el código INE como `identifier`) | `owl:sameAs` → Wikidata |
-| Valor mensual | `schema:Observation` | — |
+| Incidencia | `schema:Event` | — |
+| Valor mensual | `schema:Observation` (con unidades UN/CEFACT) | — |
 
-El resultado está en [`rdf/`](rdf/), junto con la validación: número de tripletas, clases y propiedades
-usadas, y consultas SPARQL de ejemplo.
+```bash
+python rdf/generar_rdf.py    # tripletas en rdf/salida/fiestas.ttl
+python rdf/validar_rdf.py    # recuentos, clases y propiedades usadas y consultas SPARQL
+```
+
+Diseño y comprobaciones en [`rdf/README.md`](rdf/README.md).
 
 ## Visualizaciones
 
-1. **Impacto por edición**: comparación entre la ciudad sede y la de control en cada edición de Fallas y Hogueras.
-2. **Evolución mensual 2015–2026**: series de las dos ciudades con las fiestas y las incidencias marcadas.
+El cuaderno [`visualizaciones/visualizaciones.ipynb`](visualizaciones/visualizaciones.ipynb) reutiliza los datos
+limpios y el RDF para responder a las preguntas. Cada gráfico se guarda en HTML interactivo y en PNG.
 
-Código y capturas en [`visualizaciones/`](visualizaciones/).
+| | Visualización | Datos | Preguntas |
+|---|---|---|---|
+| V1 | [Impacto de cada edición: ciudad sede frente a ciudad de control](visualizaciones/v1_impacto_por_edicion.png) | `datos/clean` | 2 y 5 |
+| V2 | [Evolución mensual 2015–2026 con las fiestas y las incidencias](visualizaciones/v2_evolucion_mensual.png) | `datos/clean` | 1, 3 y 4 |
+| V3 | [Línea de tiempo de las ediciones, consultada con SPARQL](visualizaciones/v3_linea_tiempo_rdf.png) | `rdf/salida/fiestas.ttl` | 2 |
+
+![Impacto de cada edición](visualizaciones/v1_impacto_por_edicion.png)
+
+```bash
+pip install -r requirements.txt
+jupyter notebook visualizaciones/visualizaciones.ipynb
+```
 
 ## Estructura del repositorio
 
