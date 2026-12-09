@@ -1,0 +1,3 @@
+codigo_ine;nombre_ciudad;nombre_oficial;provincia;comunidad_autonoma;poblacion;anio_poblacion;latitud;longitud;superficie_km2;densidad_hab_km2;wikidata_id;codigo_aeropuerto;operador_transporte
+03014;Alicante;Alacant/Alicante;Alicante/Alacant;Comunitat Valenciana;366221;2025;38.345278;-0.483056;201.27;1819.6;Q11959;ES_LEAL;TRAM d'Alacant
+46250;Valencia;València;Valencia/València;Comunitat Valenciana;840792;2025;39.47;-0.376389;134.65;6244.3;Q8818;ES_LEVC;Metrovalencia

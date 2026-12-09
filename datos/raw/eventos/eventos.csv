@@ -1,0 +1,25 @@
+id_evento;nombre_evento;wikidata_id;ciudad;codigo_ine;edicion_anio;fecha_inicio;fecha_fin;celebrado;observaciones;fuente
+1;Fallas;Q1143768;València;46250;2015;2015-03-15;2015-03-19;S;Fechas habituales;https://www.fallas.com
+2;Hogueras de San Juan;Q1236370;Alacant/Alicante;03014;2015;2015-06-20;2015-06-24;S;Fechas habituales;https://hogueras.com
+3;Fallas;Q1143768;València;46250;2016;2016-03-15;2016-03-19;S;Fechas habituales;https://www.fallas.com
+4;Hogueras de San Juan;Q1236370;Alacant/Alicante;03014;2016;2016-06-20;2016-06-24;S;Fechas habituales;https://hogueras.com
+5;Fallas;Q1143768;València;46250;2017;2017-03-15;2017-03-19;S;Fechas habituales;https://www.fallas.com
+6;Hogueras de San Juan;Q1236370;Alacant/Alicante;03014;2017;2017-06-20;2017-06-24;S;Fechas habituales;https://hogueras.com
+7;Fallas;Q1143768;València;46250;2018;2018-03-15;2018-03-19;S;Fechas habituales;https://www.fallas.com
+8;Hogueras de San Juan;Q1236370;Alacant/Alicante;03014;2018;2018-06-20;2018-06-24;S;Fechas habituales;https://hogueras.com
+9;Fallas;Q1143768;València;46250;2019;2019-03-15;2019-03-19;S;Fechas habituales;https://www.fallas.com
+10;Hogueras de San Juan;Q1236370;Alacant/Alicante;03014;2019;2019-06-20;2019-06-24;S;Fechas habituales;https://hogueras.com
+11;Fallas;Q1143768;València;46250;2020;;;N;Suspendidas por la COVID-19 en marzo de 2020;https://dogv.gva.es/va/resultat-dogv?signatura=2020/2394
+12;Hogueras de San Juan;Q1236370;Alacant/Alicante;03014;2020;;;N;Aplazadas primero a septiembre (2-6/09) y suspendidas definitivamente el 12/05/2020;https://www.alicante.es/es/node/25075
+13;Fallas;Q1143768;València;46250;2021;2021-09-01;2021-09-05;S;Trasladadas a septiembre por la COVID-19 (plantà infantil el 31/08, cremà el 05/09). En marzo de 2021 no hubo Fallas;https://valenciaplaza.com/sanidad-valida-las-fallas-2021-entre-el-1-y-el-5-de-septiembre
+14;Hogueras de San Juan;Q1236370;Alacant/Alicante;03014;2021;;;N;Suspensión definitiva por decreto de 17/05/2021;https://www.alicante.es/sites/default/files/documentos/202105/decreto-suspension-hogueras-2021.pdf
+15;Fallas;Q1143768;València;46250;2022;2022-03-15;2022-03-19;S;Fechas habituales;https://www.fallas.com
+16;Hogueras de San Juan;Q1236370;Alacant/Alicante;03014;2022;2022-06-20;2022-06-24;S;Fechas habituales;https://hogueras.com
+17;Fallas;Q1143768;València;46250;2023;2023-03-15;2023-03-19;S;Fechas habituales;https://www.fallas.com
+18;Hogueras de San Juan;Q1236370;Alacant/Alicante;03014;2023;2023-06-20;2023-06-24;S;Fechas habituales;https://hogueras.com
+19;Fallas;Q1143768;València;46250;2024;2024-03-15;2024-03-19;S;Fechas habituales;https://www.fallas.com
+20;Hogueras de San Juan;Q1236370;Alacant/Alicante;03014;2024;2024-06-20;2024-06-24;S;Fechas habituales;https://hogueras.com
+21;Fallas;Q1143768;València;46250;2025;2025-03-15;2025-03-19;S;Fechas habituales;https://www.fallas.com
+22;Hogueras de San Juan;Q1236370;Alacant/Alicante;03014;2025;2025-06-20;2025-06-24;S;Fechas habituales;https://hogueras.com
+23;Fallas;Q1143768;València;46250;2026;2026-03-15;2026-03-19;S;Fechas habituales;https://www.fallas.com
+24;Hogueras de San Juan;Q1236370;Alacant/Alicante;03014;2026;2026-06-20;2026-06-24;S;Fechas habituales;https://hogueras.com

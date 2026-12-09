@@ -1,0 +1,1 @@
+estos datos no están filtrados así que hay que limpiarlos con el pentaho
