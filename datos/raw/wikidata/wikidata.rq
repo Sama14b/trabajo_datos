@@ -1,0 +1,8 @@
+SELECT ?ciudad ?nombre ?codigo_ine ?coord ?poblacion ?superficie WHERE {
+  VALUES ?ciudad { wd:Q8818 wd:Q11959 }
+  ?ciudad rdfs:label ?nombre . FILTER(LANG(?nombre) = "es")
+  OPTIONAL { ?ciudad wdt:P772  ?codigo_ine }
+  OPTIONAL { ?ciudad wdt:P625  ?coord }
+  OPTIONAL { ?ciudad wdt:P1082 ?poblacion }
+  OPTIONAL { ?ciudad wdt:P2046 ?superficie }
+}

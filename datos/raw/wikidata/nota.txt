@@ -1,0 +1,1 @@
+es para enriquezer datos que ya tenemos, aportan datos para algunas dimensiones como por ejemplo ciudad
