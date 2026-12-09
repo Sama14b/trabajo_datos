@@ -1,0 +1,4 @@
+id_medio_transporte;medio_transporte;ambito;operador
+1;avion;interurbano;Aena
+2;metro;urbano;FGV (Metrovalencia)
+3;autobus;urbano;EMT València

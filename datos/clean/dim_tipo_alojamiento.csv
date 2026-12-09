@@ -1,0 +1,3 @@
+id_tipo_alojamiento;tipo_alojamiento;descripcion
+1;hotel;Establecimiento hotelero (INE EOH)
+2;vivienda_turistica;Vivienda de uso turístico (GVA + INE experimental)

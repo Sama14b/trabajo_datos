@@ -1,0 +1,62 @@
+fuente;comprobacion;resultado;filas_afectadas
+wikidata;2 ciudades con coordenadas, población y superficie;OK;2
+eventos;Ediciones celebradas con fechas válidas (fin >= inicio);OK;0
+eventos;Ediciones no celebradas (fechas nulas -> mes habitual imputado);INFO;3
+aeropuertos;Columnas constantes eliminadas (redundancia): DATAFLOW, LAST UPDATE, freq, unit, tra_meas, schedule, tra_cov, OBS_FLAG, CONF_STATUS;INFO;9
+aeropuertos;Meses sin publicar (OBS_VALUE vacío) eliminados;INFO;6
+aeropuertos;Huecos en la serie 03014: 2026-01;AVISO;1
+aeropuertos;Huecos en la serie 46250: 2026-01;AVISO;1
+aeropuertos;Outliers estacionales (ratio vs mediana del mes <0.5 o >2);INFO;32
+hoteles_2078;Filtrado puntos turísticos 46250/03014 y años >= 2015;INFO;144072 -> 1128
+hoteles_2078;Valores '.' (sin dato INE, cierre hotelero COVID) -> NULL;INFO;16
+hoteles_2078;Validación: pernoctaciones >= viajeros;OK;0
+hoteles_2078;Outliers estacionales viajeros_total;INFO;23
+hoteles_2076;Valores '.' / vacíos -> NULL;INFO;28
+hoteles_2076;Validación: grado de ocupación en [0,100];OK;0
+hoteles_2076;Validación: habitaciones <= plazas;OK;0
+hoteles_2076;Outliers estacionales plazas_estimadas;INFO;2
+transporte;Encoding ISO-8859-1 corregido (autobús / València);OK;0
+transporte;Unidades: miles -> viajeros (x1000);INFO;140
+transporte;Alicante no disponible en la tabla 20193 (medida NULL para 03014);AVISO;0
+transporte;Outliers estacionales viajeros_transporte;INFO;7
+vivienda_ine;Validación: plazas/viviendas coincide con el ratio publicado (±0.01);OK;0
+vivienda_ine;Mediciones irregulares (no mensuales): 13 cortes 2020M08-2026M05;INFO;26
+vut_gva;Filtrado por cod_provincia+cod_municipio (03014, 46250);INFO;90015 -> 8782
+vut_gva;Duplicados por signatura eliminados;OK;0
+vut_gva;ref_catastral repetida (edificio completo, distintas signaturas: NO son duplicados);INFO;306
+vut_gva;Columna 'nombre' redundante ('Vivienda NNNNNN-X' derivado de signatura) o vacía;INFO;8349
+vut_gva;Superficie con separador de miles erróneo ('5.369.00' -> 5369.00);CORREGIDO;116
+vut_gva;fecha_alta 16/11/1993 (fecha por defecto de migración) marcada como dudosa;AVISO;109
+vut_gva;plazas_totales=0 con dormitorios>0 -> dormitorios x 2;CORREGIDO;4
+vut_gva;habdoble/habindi/dormit vacíos imputados desde número de plazas;CORREGIDO;15
+vut_gva;Tipo de vía normalizado (C/CALLE->CL, AVENIDA->AV, PL->PZ...);CORREGIDO;382
+vut_gva;Direcciones sin número de portal (',,');AVISO;113
+vut_gva;CP vacío imputado por lookup de la misma vía;CORREGIDO;8 de 8
+vut_gva;Outliers de superficie (> Q3+3·IQR por ciudad o < 15 m²) -> superficie_limpia NULL;CORREGIDO;312
+vut_gva;Superficie vacía / 0;AVISO;277
+vut_gva;Validación: signatura formato;OK;0
+vut_gva;Validación: cp invalido;OK;0
+vut_gva;Validación: plazas fuera de rango;RECHAZADAS;1
+vut_gva;Validación: fecha_alta invalida;OK;0
+vut_gva;Validación: 0 dormitorios sin ser estudio;RECHAZADAS;1
+vut_gva;Filas válidas / rechazadas;INFO;8781 / 1
+dim_tiempo;Meses generados 2015-01 a 2026-12;OK;144
+incidencias;Validación: fecha_fin >= fecha_inicio;OK;0
+incidencias;Filas de AFECTACION_INCIDENCIA (incidencia x ciudad x mes);INFO;45
+observacion_evento;4 filas por edición (2 ciudades x fiesta/referencia) y 1 sede;OK;96
+hecho_demanda;Filas = meses x ciudades x 2 procedencias;OK;564
+hecho_oferta;Viviendas y plazas del INE (tipo 2) solo en meses medidos;INFO;26
+validacion;"Grado de ocupación calculado vs INE (±3 pp; dif. mediana 0.79 pp)";AVISO;15
+hecho_movilidad;Metro/autobús solo València (Alicante sin dato en INE 20193);AVISO;0
+validacion;Integridad referencial de hecho_demanda_hotelera (id_tiempo y codigo_ine existen);OK;0
+validacion;Integridad referencial de hecho_oferta_alojamiento (id_tiempo y codigo_ine existen);OK;0
+validacion;Integridad referencial de hecho_movilidad (id_tiempo y codigo_ine existen);OK;0
+validacion;Integridad referencial de observacion_evento (id_tiempo y codigo_ine existen);OK;0
+validacion;Integridad referencial de afectacion_incidencia (id_tiempo y codigo_ine existen);OK;0
+validacion;Huecos en las series mensuales: hecho_movilidad 03014 id_medio_transporte=1 202601, hecho_movilidad 46250 id_medio_transporte=1 202601;AVISO;2
+validacion;Outliers (ratio vs mediana del mes <0.5 o >2) explicados por una incidencia;INFO;57 de 71
+recuento;hecho_demanda_hotelera;INFO;564
+recuento;hecho_oferta_alojamiento;INFO;566
+recuento;hecho_movilidad;INFO;554
+recuento;observacion_evento;INFO;96
+recuento;afectacion_incidencia;INFO;45
