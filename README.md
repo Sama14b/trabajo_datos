@@ -104,8 +104,7 @@ flowchart LR
     C --> E[(MySQL<br/>db_eventos)]
     D --> F[Python + rdflib<br/>schema.org]
     F --> G[rdf/*.ttl<br/>enlazado con Wikidata]
-    E --> H[Visualizaciones]
-    D --> H
+    D --> H[Visualizaciones]
 ```
 
 ## Almacén de datos
