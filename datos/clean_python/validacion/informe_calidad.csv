@@ -31,14 +31,10 @@ vut_gva;plazas_totales=0 con dormitorios>0 -> dormitorios x 2;CORREGIDO;4
 vut_gva;habdoble/habindi/dormit vacíos imputados desde número de plazas;CORREGIDO;15
 vut_gva;Tipo de vía normalizado (C/CALLE->CL, AVENIDA->AV, PL->PZ...);CORREGIDO;382
 vut_gva;Direcciones sin número de portal (',,');AVISO;113
-vut_gva;CP vacío imputado por lookup de la misma vía;CORREGIDO;8 de 8
-vut_gva;Outliers de superficie (> Q3+3·IQR por ciudad o < 15 m²) -> superficie_limpia NULL;CORREGIDO;312
 vut_gva;Superficie vacía / 0;AVISO;277
 vut_gva;Validación: signatura formato;OK;0
-vut_gva;Validación: cp invalido;OK;0
 vut_gva;Validación: plazas fuera de rango;RECHAZADAS;1
 vut_gva;Validación: fecha_alta invalida;OK;0
-vut_gva;Validación: 0 dormitorios sin ser estudio;RECHAZADAS;1
 vut_gva;Filas válidas / rechazadas;INFO;8781 / 1
 dim_tiempo;Meses generados 2015-01 a 2026-12;OK;144
 incidencias;Validación: fecha_fin >= fecha_inicio;OK;0

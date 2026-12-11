@@ -1,2 +1,2 @@
-signatura;codigo_ine;cp_ok;plazas_ok;fecha_alta;error_codigo;error_descripcion;error_campo
+signatura;codigo_ine;cp;plazas_ok;fecha_alta;error_codigo;error_descripcion;error_campo
 CV-VUT0033653-V;46250;46024;0;2013-07-09;E03;Plazas fuera de [1,30];plazas_ok

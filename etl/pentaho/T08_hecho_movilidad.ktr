@@ -447,8 +447,8 @@
     <notepad>
       <note>T08 · HECHO_MOVILIDAD — fusión de 2 fuentes
 ARRIBA  medio 1 = avión (Eurostat): 9 columnas constantes fuera; meses sin publicar (2026-07..09) fuera;
-        nombre del aeropuerto -> código INE (Value mapper). El hueco de 2026-01 se detecta en T09
-ABAJO   medio 2 = metro, 3 = autobús (INE 20193, solo València): encoding ISO-8859-1 (si falla, se aborta);
+        nombre del aeropuerto -> código INE (Value mapper). El hueco de 2026-01 queda como mes sin dato
+ABAJO   medio 2 = metro, 3 = autobús (INE 20193, solo València): encoding ISO-8859-1 (filas con medio no reconocido se descartan);
         valores en MILES -> x1000 para que sean comparables con el aeropuerto</note>
       <xloc>60</xloc>
       <yloc>-68</yloc>
@@ -517,16 +517,6 @@ ABAJO   medio 2 = metro, 3 = autobús (INE 20193, solo València): encoding ISO-
       <enabled>Y</enabled>
     </hop>
     <hop>
-      <from>¿Mes publicado?</from>
-      <to>Descartar meses sin publicar</to>
-      <enabled>Y</enabled>
-    </hop>
-    <hop>
-      <from>¿Año >= 2015? (avión)</from>
-      <to>Descartar &lt; 2015 (avión)</to>
-      <enabled>Y</enabled>
-    </hop>
-    <hop>
       <from>Leer INE 20193 (ISO-8859-1)</from>
       <to>Extraer codigo_ine (INE 20193)</to>
       <enabled>Y</enabled>
@@ -574,16 +564,6 @@ ABAJO   medio 2 = metro, 3 = autobús (INE 20193, solo València): encoding ISO-
     <hop>
       <from>id_tiempo (INE 20193)</from>
       <to>Igualar campos (metro/autobús)</to>
-      <enabled>Y</enabled>
-    </hop>
-    <hop>
-      <from>¿Año >= 2015? (INE 20193)</from>
-      <to>Descartar &lt; 2015 (INE 20193)</to>
-      <enabled>Y</enabled>
-    </hop>
-    <hop>
-      <from>¿Medio reconocido?</from>
-      <to>Abortar: encoding incorrecto</to>
       <enabled>Y</enabled>
     </hop>
     <hop>
@@ -635,35 +615,6 @@ ABAJO   medio 2 = metro, 3 = autobús (INE 20193, solo València): encoding ISO-
     <GUI>
       <xloc>1080</xloc>
       <yloc>460</yloc>
-      <draw>Y</draw>
-    </GUI>
-  </step>
-  <step>
-    <name>Abortar: encoding incorrecto</name>
-    <type>Abort</type>
-    <description/>
-    <distribute>Y</distribute>
-    <custom_distribution/>
-    <copies>1</copies>
-    <partitioning>
-      <method>none</method>
-      <schema_name/>
-    </partitioning>
-    <row_threshold>0</row_threshold>
-    <message>Tipo de transporte no reconocido: revisar encoding ISO-8859-1</message>
-    <always_log_rows>Y</always_log_rows>
-    <abort_option>ABORT_WITH_ERROR</abort_option>
-    <attributes/>
-    <cluster_schema/>
-    <remotesteps>
-      <input>
-      </input>
-      <output>
-      </output>
-    </remotesteps>
-    <GUI>
-      <xloc>910</xloc>
-      <yloc>580</yloc>
       <draw>Y</draw>
     </GUI>
   </step>
@@ -897,81 +848,6 @@ ABAJO   medio 2 = metro, 3 = autobús (INE 20193, solo València): encoding ISO-
     <GUI>
       <xloc>1250</xloc>
       <yloc>460</yloc>
-      <draw>Y</draw>
-    </GUI>
-  </step>
-  <step>
-    <name>Descartar &lt; 2015 (INE 20193)</name>
-    <type>Dummy</type>
-    <description/>
-    <distribute>Y</distribute>
-    <custom_distribution/>
-    <copies>1</copies>
-    <partitioning>
-      <method>none</method>
-      <schema_name/>
-    </partitioning>
-    <attributes/>
-    <cluster_schema/>
-    <remotesteps>
-      <input>
-      </input>
-      <output>
-      </output>
-    </remotesteps>
-    <GUI>
-      <xloc>570</xloc>
-      <yloc>580</yloc>
-      <draw>Y</draw>
-    </GUI>
-  </step>
-  <step>
-    <name>Descartar &lt; 2015 (avión)</name>
-    <type>Dummy</type>
-    <description/>
-    <distribute>Y</distribute>
-    <custom_distribution/>
-    <copies>1</copies>
-    <partitioning>
-      <method>none</method>
-      <schema_name/>
-    </partitioning>
-    <attributes/>
-    <cluster_schema/>
-    <remotesteps>
-      <input>
-      </input>
-      <output>
-      </output>
-    </remotesteps>
-    <GUI>
-      <xloc>740</xloc>
-      <yloc>220</yloc>
-      <draw>Y</draw>
-    </GUI>
-  </step>
-  <step>
-    <name>Descartar meses sin publicar</name>
-    <type>Dummy</type>
-    <description/>
-    <distribute>Y</distribute>
-    <custom_distribution/>
-    <copies>1</copies>
-    <partitioning>
-      <method>none</method>
-      <schema_name/>
-    </partitioning>
-    <attributes/>
-    <cluster_schema/>
-    <remotesteps>
-      <input>
-      </input>
-      <output>
-      </output>
-    </remotesteps>
-    <GUI>
-      <xloc>400</xloc>
-      <yloc>220</yloc>
       <draw>Y</draw>
     </GUI>
   </step>
@@ -2178,7 +2054,7 @@ ABAJO   medio 2 = metro, 3 = autobús (INE 20193, solo València): encoding ISO-
       <schema_name/>
     </partitioning>
     <send_true_to>Codificar medio (2 metro, 3 autobús)</send_true_to>
-    <send_false_to>Descartar &lt; 2015 (INE 20193)</send_false_to>
+    <send_false_to/>
     <compare>
       <condition>
         <negated>N</negated>
@@ -2222,7 +2098,7 @@ ABAJO   medio 2 = metro, 3 = autobús (INE 20193, solo València): encoding ISO-
       <schema_name/>
     </partitioning>
     <send_true_to>obs_value -> pasajeros</send_true_to>
-    <send_false_to>Descartar &lt; 2015 (avión)</send_false_to>
+    <send_false_to/>
     <compare>
       <condition>
         <negated>N</negated>
@@ -2266,7 +2142,7 @@ ABAJO   medio 2 = metro, 3 = autobús (INE 20193, solo València): encoding ISO-
       <schema_name/>
     </partitioning>
     <send_true_to>'.' -> NULL (INE 20193)</send_true_to>
-    <send_false_to>Abortar: encoding incorrecto</send_false_to>
+    <send_false_to/>
     <compare>
       <condition>
         <negated>N</negated>
@@ -2310,7 +2186,7 @@ ABAJO   medio 2 = metro, 3 = autobús (INE 20193, solo València): encoding ISO-
       <schema_name/>
     </partitioning>
     <send_true_to>Split time_period -> anio, mes</send_true_to>
-    <send_false_to>Descartar meses sin publicar</send_false_to>
+    <send_false_to/>
     <compare>
       <condition>
         <negated>N</negated>

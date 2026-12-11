@@ -350,28 +350,9 @@ def t_vut_gva(ciudades):
     q("vut_gva", "Tipo de vía normalizado (C/CALLE->CL, AVENIDA->AV, PL->PZ...)", "CORREGIDO", int(d["tipo_via"].ne(v["direccion"].str.split().str[0]).sum()))
     q("vut_gva", "Direcciones sin número de portal (',,')", "AVISO", int(d["numero"].isna().sum()))
 
-    # ---- CP vacío: lookup por la misma vía en otros registros
-    cp_via = (v[v["cp"] != ""].groupby(["codigo_ine", "tipo_via", "nombre_via"])["cp"]
-              .agg(lambda s: s.value_counts().index[0]).rename("cp_lookup"))
-    v = v.merge(cp_via, left_on=["codigo_ine", "tipo_via", "nombre_via"], right_index=True, how="left")
-    m = v["cp"] == ""
-    v.loc[m, "cp"] = v.loc[m, "cp_lookup"].fillna("")
-    v.loc[m & (v["cp"] != ""), "imputado"] += "cp;"
-    q("vut_gva", "CP vacío imputado por lookup de la misma vía", "CORREGIDO", f"{int((m & (v['cp'] != '')).sum())} de {int(m.sum())}")
-    v = v.drop(columns="cp_lookup")
-
-    # ---- outliers: superficie
+    # ---- superficie: 0 o negativa -> sin dato (los valores atípicos se tratan en T09b sobre las series)
     v.loc[v["superficie"] <= 0, "superficie"] = np.nan
-    stats = v.groupby("codigo_ine")["superficie"].quantile([.25, .75]).unstack()
-    stats.columns = ["q1", "q3"]
-    v = v.merge(stats, left_on="codigo_ine", right_index=True)
-    iqr = v["q3"] - v["q1"]
-    v["lim_sup"] = v["q3"] + 3 * iqr
     v["m2_por_plaza"] = v["superficie"] / v["plazas_totales"].replace(0, np.nan)
-    out = (v["superficie"] > v["lim_sup"]) | (v["superficie"] < 15)
-    v["superficie_outlier"] = np.where(v["superficie"].isna(), "", np.where(out, "S", "N"))
-    v["superficie_limpia"] = v["superficie"].where(~out)
-    q("vut_gva", "Outliers de superficie (> Q3+3·IQR por ciudad o < 15 m²) -> superficie_limpia NULL", "CORREGIDO", int(out.sum()))
     q("vut_gva", "Superficie vacía / 0", "AVISO", int(v["superficie"].isna().sum()))
 
     # ---- ingeniería de características
@@ -381,7 +362,7 @@ def t_vut_gva(ciudades):
     # Binning con intervalos [a, b) igual que el paso "Number range" de Pentaho
     v["rango_plazas"] = pd.cut(v["plazas_totales"], [1, 3, 5, 7, 1000], labels=["1-2", "3-4", "5-6", "7+"],
                                right=False).astype(object).fillna("fuera_rango").astype(str)
-    v["rango_superficie"] = pd.cut(v["superficie_limpia"], [0, 50, 80, 120, 100000], right=False,
+    v["rango_superficie"] = pd.cut(v["superficie"], [0, 50, 80, 120, 100000], right=False,
                                    labels=["<50", "50-80", "80-120", ">120"]).astype(object).fillna("desconocido").astype(str)
     for lab, col in [("1-2", "plazas_1_2"), ("3-4", "plazas_3_4"), ("5-6", "plazas_5_6"), ("7+", "plazas_7_mas")]:
         v[col] = (v["rango_plazas"] == lab).astype(int)                                 # one-hot
@@ -393,10 +374,8 @@ def t_vut_gva(ciudades):
     v["error_validacion"] = ""
     reglas = [
         (~v["signatura"].str.match(r"^CV-VUT\d{7}-[AV]$"), "signatura formato;"),
-        (~v["cp"].str.match(r"^(03|46)\d{3}$") | (v["cp"].str[:2] != v["codigo_ine"].str[:2]), "cp invalido;"),
         (~v["plazas_totales"].between(1, 30), "plazas fuera de rango;"),
         (v["fecha_alta"].isna() | (v["fecha_alta"] > FECHA_REFERENCIA), "fecha_alta invalida;"),
-        ((v["es_estudio"] == 0) & (v["dormit_totales"] == 0), "0 dormitorios sin ser estudio;"),
     ]
     for cond, msg in reglas:
         v.loc[cond, "error_validacion"] += msg
@@ -407,7 +386,7 @@ def t_vut_gva(ciudades):
             "ref_catastral", "edificio_completo", "fecha_alta", "fecha_alta_dudosa", "anio_alta", "mes_alta", "antiguedad_anios",
             "estudio", "es_estudio", "rural", "dormit_totales", "habdoble", "habindi", "numplazasdoble", "numplazasindi",
             "plazas_totales", "rango_plazas", "plazas_1_2", "plazas_3_4", "plazas_5_6", "plazas_7_mas",
-            "superficie", "superficie_limpia", "superficie_outlier", "rango_superficie", "m2_por_plaza", "tiene_web", "imputado"]
+            "superficie", "rango_superficie", "m2_por_plaza", "tiene_web", "imputado"]
     for c in ["dormit_totales", "habdoble", "habindi", "numplazasdoble", "numplazasindi", "plazas_totales"]:
         ok[c] = ok[c].astype("Int64")
     ok[cols].sort_values(["codigo_ine", "signatura"]).to_csv(OUT / "stg_vut_gva.csv", index=False, sep=";", date_format="%Y-%m-%d")

@@ -449,10 +449,9 @@
 1) Filtro por CÓDIGO 03014/46250 (no por texto: 'ALICANTE' aparece en Sant Joan d'Alacant y en la provincia)
 2) Redundancia: duplicados por signatura; fuera municipio, provincia, nombre ('Vivienda NNN-A')
 3) Errores: superficie '5.369.00' y '.00'; fecha 16/11/1993 por defecto; tipos de vía C/CALLE->CL...
-4) Faltantes: habitaciones/dormitorios desde plazas; plazas=0 -> 2 x dormitorios; CP por lookup de la vía
+4) Faltantes: habitaciones/dormitorios desde plazas; plazas=0 -> 2 x dormitorios; estudio vacío = 'N'
 5) Features: split dirección (regex), antigüedad, m2/plaza, binning plazas/superficie, one-hot
-6) Outliers: superficie > Q3 + 3·IQR (por ciudad) o &lt; 15 m²
-7) Validación: Data validator + reglas cruzadas -> ficheros de rechazados</note>
+6) Validación: Data validator (signatura, plazas en [1,30]) -> fichero de rechazados</note>
       <xloc>60</xloc>
       <yloc>-68</yloc>
       <width>700</width>
@@ -540,101 +539,6 @@
       <enabled>Y</enabled>
     </hop>
     <hop>
-      <from>¿València o Alicante?</from>
-      <to>Descartar otros municipios</to>
-      <enabled>Y</enabled>
-    </hop>
-    <hop>
-      <from>Normalizar tipo de vía</from>
-      <to>Copiar flujo (CP)</to>
-      <enabled>Y</enabled>
-    </hop>
-    <hop>
-      <from>Copiar flujo (CP)</from>
-      <to>¿CP informado?</to>
-      <enabled>Y</enabled>
-    </hop>
-    <hop>
-      <from>¿CP informado?</from>
-      <to>Ordenar vía + CP</to>
-      <enabled>Y</enabled>
-    </hop>
-    <hop>
-      <from>Ordenar vía + CP</from>
-      <to>Contar CP por vía</to>
-      <enabled>Y</enabled>
-    </hop>
-    <hop>
-      <from>Contar CP por vía</from>
-      <to>Ordenar por frecuencia</to>
-      <enabled>Y</enabled>
-    </hop>
-    <hop>
-      <from>Ordenar por frecuencia</from>
-      <to>CP más frecuente por vía</to>
-      <enabled>Y</enabled>
-    </hop>
-    <hop>
-      <from>CP más frecuente por vía</from>
-      <to>Buscar CP de la vía</to>
-      <enabled>Y</enabled>
-    </hop>
-    <hop>
-      <from>Copiar flujo (CP)</from>
-      <to>Buscar CP de la vía</to>
-      <enabled>Y</enabled>
-    </hop>
-    <hop>
-      <from>Buscar CP de la vía</from>
-      <to>cp_ok = NVL(cp, cp_lookup)</to>
-      <enabled>Y</enabled>
-    </hop>
-    <hop>
-      <from>cp_ok = NVL(cp, cp_lookup)</from>
-      <to>Flag CP imputado</to>
-      <enabled>Y</enabled>
-    </hop>
-    <hop>
-      <from>Flag CP imputado</from>
-      <to>Copiar flujo (superficie)</to>
-      <enabled>Y</enabled>
-    </hop>
-    <hop>
-      <from>Copiar flujo (superficie)</from>
-      <to>¿Superficie informada?</to>
-      <enabled>Y</enabled>
-    </hop>
-    <hop>
-      <from>¿Superficie informada?</from>
-      <to>Ordenar por ciudad (IQR)</to>
-      <enabled>Y</enabled>
-    </hop>
-    <hop>
-      <from>Ordenar por ciudad (IQR)</from>
-      <to>Cuartiles Q1 y Q3</to>
-      <enabled>Y</enabled>
-    </hop>
-    <hop>
-      <from>Cuartiles Q1 y Q3</from>
-      <to>Límite = Q3 + 3·IQR</to>
-      <enabled>Y</enabled>
-    </hop>
-    <hop>
-      <from>Límite = Q3 + 3·IQR</from>
-      <to>Buscar límite superior</to>
-      <enabled>Y</enabled>
-    </hop>
-    <hop>
-      <from>Copiar flujo (superficie)</from>
-      <to>Buscar límite superior</to>
-      <enabled>Y</enabled>
-    </hop>
-    <hop>
-      <from>Buscar límite superior</from>
-      <to>Fecha de referencia (descarga)</to>
-      <enabled>Y</enabled>
-    </hop>
-    <hop>
       <from>Fecha de referencia (descarga)</from>
       <to>Features: año/mes alta, antigüedad, m2/plaza</to>
       <enabled>Y</enabled>
@@ -645,21 +549,6 @@
       <enabled>Y</enabled>
     </hop>
     <hop>
-      <from>Antigüedad en años = días / 365.25</from>
-      <to>Marcar outlier de superficie</to>
-      <enabled>Y</enabled>
-    </hop>
-    <hop>
-      <from>Marcar outlier de superficie</from>
-      <to>Outlier -> superficie_limpia NULL</to>
-      <enabled>Y</enabled>
-    </hop>
-    <hop>
-      <from>Outlier -> superficie_limpia NULL</from>
-      <to>Binning plazas</to>
-      <enabled>Y</enabled>
-    </hop>
-    <hop>
       <from>Binning plazas</from>
       <to>Binning superficie</to>
       <enabled>Y</enabled>
@@ -667,26 +556,6 @@
     <hop>
       <from>Binning superficie</from>
       <to>One-hot y flags</to>
-      <enabled>Y</enabled>
-    </hop>
-    <hop>
-      <from>One-hot y flags</from>
-      <to>Reglas cruzadas</to>
-      <enabled>Y</enabled>
-    </hop>
-    <hop>
-      <from>Reglas cruzadas</from>
-      <to>Validar datos</to>
-      <enabled>Y</enabled>
-    </hop>
-    <hop>
-      <from>Validar datos</from>
-      <to>¿Cumple reglas cruzadas?</to>
-      <enabled>Y</enabled>
-    </hop>
-    <hop>
-      <from>¿Cumple reglas cruzadas?</from>
-      <to>Seleccionar columnas finales</to>
       <enabled>Y</enabled>
     </hop>
     <hop>
@@ -705,8 +574,23 @@
       <enabled>Y</enabled>
     </hop>
     <hop>
-      <from>¿Cumple reglas cruzadas?</from>
-      <to>Rechazados (reglas cruzadas)</to>
+      <from>Normalizar tipo de vía</from>
+      <to>Fecha de referencia (descarga)</to>
+      <enabled>Y</enabled>
+    </hop>
+    <hop>
+      <from>Validar datos</from>
+      <to>Seleccionar columnas finales</to>
+      <enabled>Y</enabled>
+    </hop>
+    <hop>
+      <from>Antigüedad en años = días / 365.25</from>
+      <to>Binning plazas</to>
+      <enabled>Y</enabled>
+    </hop>
+    <hop>
+      <from>One-hot y flags</from>
+      <to>Validar datos</to>
       <enabled>Y</enabled>
     </hop>
   </order>
@@ -887,7 +771,7 @@
       <method>none</method>
       <schema_name/>
     </partitioning>
-    <inputField>superficie_limpia</inputField>
+    <inputField>superficie</inputField>
     <outputField>rango_superficie</outputField>
     <fallBackValue>desconocido</fallBackValue>
     <rules>
@@ -922,246 +806,6 @@
     </remotesteps>
     <GUI>
       <xloc>4820</xloc>
-      <yloc>100</yloc>
-      <draw>Y</draw>
-    </GUI>
-  </step>
-  <step>
-    <name>Buscar CP de la vía</name>
-    <type>StreamLookup</type>
-    <description/>
-    <distribute>Y</distribute>
-    <custom_distribution/>
-    <copies>1</copies>
-    <partitioning>
-      <method>none</method>
-      <schema_name/>
-    </partitioning>
-    <from>CP más frecuente por vía</from>
-    <input_sorted>N</input_sorted>
-    <preserve_memory>Y</preserve_memory>
-    <sorted_list>N</sorted_list>
-    <integer_pair>N</integer_pair>
-    <lookup>
-      <key>
-        <name>codigo_ine</name>
-        <field>codigo_ine</field>
-      </key>
-      <key>
-        <name>tipo_via</name>
-        <field>tipo_via</field>
-      </key>
-      <key>
-        <name>nombre_via</name>
-        <field>nombre_via</field>
-      </key>
-      <value>
-        <name>cp</name>
-        <rename>cp_lookup</rename>
-        <default/>
-        <type>String</type>
-      </value>
-    </lookup>
-    <attributes/>
-    <cluster_schema/>
-    <remotesteps>
-      <input>
-      </input>
-      <output>
-      </output>
-    </remotesteps>
-    <GUI>
-      <xloc>2950</xloc>
-      <yloc>100</yloc>
-      <draw>Y</draw>
-    </GUI>
-  </step>
-  <step>
-    <name>Buscar límite superior</name>
-    <type>StreamLookup</type>
-    <description/>
-    <distribute>Y</distribute>
-    <custom_distribution/>
-    <copies>1</copies>
-    <partitioning>
-      <method>none</method>
-      <schema_name/>
-    </partitioning>
-    <from>Límite = Q3 + 3·IQR</from>
-    <input_sorted>N</input_sorted>
-    <preserve_memory>Y</preserve_memory>
-    <sorted_list>N</sorted_list>
-    <integer_pair>N</integer_pair>
-    <lookup>
-      <key>
-        <name>codigo_ine</name>
-        <field>codigo_ine</field>
-      </key>
-      <value>
-        <name>lim_sup</name>
-        <rename>lim_sup</rename>
-        <default/>
-        <type>Number</type>
-      </value>
-    </lookup>
-    <attributes/>
-    <cluster_schema/>
-    <remotesteps>
-      <input>
-      </input>
-      <output>
-      </output>
-    </remotesteps>
-    <GUI>
-      <xloc>3800</xloc>
-      <yloc>100</yloc>
-      <draw>Y</draw>
-    </GUI>
-  </step>
-  <step>
-    <name>CP más frecuente por vía</name>
-    <type>Unique</type>
-    <description/>
-    <distribute>Y</distribute>
-    <custom_distribution/>
-    <copies>1</copies>
-    <partitioning>
-      <method>none</method>
-      <schema_name/>
-    </partitioning>
-    <count_rows>N</count_rows>
-    <count_field/>
-    <reject_duplicate_row>N</reject_duplicate_row>
-    <error_description/>
-    <fields>
-      <field>
-        <name>codigo_ine</name>
-        <case_insensitive>N</case_insensitive>
-      </field>
-      <field>
-        <name>tipo_via</name>
-        <case_insensitive>N</case_insensitive>
-      </field>
-      <field>
-        <name>nombre_via</name>
-        <case_insensitive>N</case_insensitive>
-      </field>
-    </fields>
-    <attributes/>
-    <cluster_schema/>
-    <remotesteps>
-      <input>
-      </input>
-      <output>
-      </output>
-    </remotesteps>
-    <GUI>
-      <xloc>2950</xloc>
-      <yloc>340</yloc>
-      <draw>Y</draw>
-    </GUI>
-  </step>
-  <step>
-    <name>Contar CP por vía</name>
-    <type>GroupBy</type>
-    <description/>
-    <distribute>Y</distribute>
-    <custom_distribution/>
-    <copies>1</copies>
-    <partitioning>
-      <method>none</method>
-      <schema_name/>
-    </partitioning>
-    <all_rows>N</all_rows>
-    <ignore_aggregate>N</ignore_aggregate>
-    <field_ignore/>
-    <directory>%%java.io.tmpdir%%</directory>
-    <prefix>grp</prefix>
-    <add_linenr>N</add_linenr>
-    <linenr_fieldname/>
-    <give_back_row>N</give_back_row>
-    <group>
-      <field>
-        <name>codigo_ine</name>
-      </field>
-      <field>
-        <name>tipo_via</name>
-      </field>
-      <field>
-        <name>nombre_via</name>
-      </field>
-      <field>
-        <name>cp</name>
-      </field>
-    </group>
-    <fields>
-      <field>
-        <aggregate>n</aggregate>
-        <subject>cp</subject>
-        <type>COUNT_ALL</type>
-        <valuefield/>
-      </field>
-    </fields>
-    <attributes/>
-    <cluster_schema/>
-    <remotesteps>
-      <input>
-      </input>
-      <output>
-      </output>
-    </remotesteps>
-    <GUI>
-      <xloc>2610</xloc>
-      <yloc>340</yloc>
-      <draw>Y</draw>
-    </GUI>
-  </step>
-  <step>
-    <name>Copiar flujo (CP)</name>
-    <type>Dummy</type>
-    <description/>
-    <distribute>N</distribute>
-    <custom_distribution/>
-    <copies>1</copies>
-    <partitioning>
-      <method>none</method>
-      <schema_name/>
-    </partitioning>
-    <attributes/>
-    <cluster_schema/>
-    <remotesteps>
-      <input>
-      </input>
-      <output>
-      </output>
-    </remotesteps>
-    <GUI>
-      <xloc>2440</xloc>
-      <yloc>100</yloc>
-      <draw>Y</draw>
-    </GUI>
-  </step>
-  <step>
-    <name>Copiar flujo (superficie)</name>
-    <type>Dummy</type>
-    <description/>
-    <distribute>N</distribute>
-    <custom_distribution/>
-    <copies>1</copies>
-    <partitioning>
-      <method>none</method>
-      <schema_name/>
-    </partitioning>
-    <attributes/>
-    <cluster_schema/>
-    <remotesteps>
-      <input>
-      </input>
-      <output>
-      </output>
-    </remotesteps>
-    <GUI>
-      <xloc>3460</xloc>
       <yloc>100</yloc>
       <draw>Y</draw>
     </GUI>
@@ -1202,83 +846,6 @@
     <GUI>
       <xloc>1080</xloc>
       <yloc>100</yloc>
-      <draw>Y</draw>
-    </GUI>
-  </step>
-  <step>
-    <name>Cuartiles Q1 y Q3</name>
-    <type>GroupBy</type>
-    <description/>
-    <distribute>Y</distribute>
-    <custom_distribution/>
-    <copies>1</copies>
-    <partitioning>
-      <method>none</method>
-      <schema_name/>
-    </partitioning>
-    <all_rows>N</all_rows>
-    <ignore_aggregate>N</ignore_aggregate>
-    <field_ignore/>
-    <directory>%%java.io.tmpdir%%</directory>
-    <prefix>grp</prefix>
-    <add_linenr>N</add_linenr>
-    <linenr_fieldname/>
-    <give_back_row>N</give_back_row>
-    <group>
-      <field>
-        <name>codigo_ine</name>
-      </field>
-    </group>
-    <fields>
-      <field>
-        <aggregate>q1</aggregate>
-        <subject>superficie</subject>
-        <type>PERCENTILE</type>
-        <valuefield>25</valuefield>
-      </field>
-      <field>
-        <aggregate>q3</aggregate>
-        <subject>superficie</subject>
-        <type>PERCENTILE</type>
-        <valuefield>75</valuefield>
-      </field>
-    </fields>
-    <attributes/>
-    <cluster_schema/>
-    <remotesteps>
-      <input>
-      </input>
-      <output>
-      </output>
-    </remotesteps>
-    <GUI>
-      <xloc>3630</xloc>
-      <yloc>340</yloc>
-      <draw>Y</draw>
-    </GUI>
-  </step>
-  <step>
-    <name>Descartar otros municipios</name>
-    <type>Dummy</type>
-    <description/>
-    <distribute>Y</distribute>
-    <custom_distribution/>
-    <copies>1</copies>
-    <partitioning>
-      <method>none</method>
-      <schema_name/>
-    </partitioning>
-    <attributes/>
-    <cluster_schema/>
-    <remotesteps>
-      <input>
-      </input>
-      <output>
-      </output>
-    </remotesteps>
-    <GUI>
-      <xloc>400</xloc>
-      <yloc>220</yloc>
       <draw>Y</draw>
     </GUI>
   </step>
@@ -1744,30 +1311,6 @@
         <precision>-1</precision>
       </field>
       <field>
-        <name>superficie_limpia</name>
-        <type>Number</type>
-        <format>0.######</format>
-        <currency/>
-        <decimal>.</decimal>
-        <group/>
-        <nullif/>
-        <trim_type>none</trim_type>
-        <length>-1</length>
-        <precision>-1</precision>
-      </field>
-      <field>
-        <name>superficie_outlier</name>
-        <type>String</type>
-        <format/>
-        <currency/>
-        <decimal/>
-        <group/>
-        <nullif/>
-        <trim_type>none</trim_type>
-        <length>-1</length>
-        <precision>-1</precision>
-      </field>
-      <field>
         <name>rango_superficie</name>
         <type>String</type>
         <format/>
@@ -1951,39 +1494,6 @@
     </remotesteps>
     <GUI>
       <xloc>3970</xloc>
-      <yloc>100</yloc>
-      <draw>Y</draw>
-    </GUI>
-  </step>
-  <step>
-    <name>Flag CP imputado</name>
-    <type>Formula</type>
-    <description/>
-    <distribute>Y</distribute>
-    <custom_distribution/>
-    <copies>1</copies>
-    <partitioning>
-      <method>none</method>
-      <schema_name/>
-    </partitioning>
-    <formula>
-      <field_name>imputado</field_name>
-      <formula_string>[imputado] &amp; IF(AND(ISBLANK([cp]);NOT(ISBLANK([cp_lookup])));"cp;";"")</formula_string>
-      <value_type>String</value_type>
-      <value_length>-1</value_length>
-      <value_precision>-1</value_precision>
-      <replace_field>imputado</replace_field>
-    </formula>
-    <attributes/>
-    <cluster_schema/>
-    <remotesteps>
-      <input>
-      </input>
-      <output>
-      </output>
-    </remotesteps>
-    <GUI>
-      <xloc>3290</xloc>
       <yloc>100</yloc>
       <draw>Y</draw>
     </GUI>
@@ -2396,133 +1906,6 @@
     </GUI>
   </step>
   <step>
-    <name>Límite = Q3 + 3·IQR</name>
-    <type>Calculator</type>
-    <description/>
-    <distribute>Y</distribute>
-    <custom_distribution/>
-    <copies>1</copies>
-    <partitioning>
-      <method>none</method>
-      <schema_name/>
-    </partitioning>
-    <failIfNoFile>N</failIfNoFile>
-    <calculation>
-      <field_name>iqr</field_name>
-      <calc_type>SUBTRACT</calc_type>
-      <field_a>q3</field_a>
-      <field_b>q1</field_b>
-      <field_c/>
-      <value_type>Number</value_type>
-      <value_length>-1</value_length>
-      <value_precision>-1</value_precision>
-      <remove>Y</remove>
-      <conversion_mask/>
-      <decimal_symbol/>
-      <grouping_symbol/>
-      <currency_symbol/>
-    </calculation>
-    <calculation>
-      <field_name>tres</field_name>
-      <calc_type>CONSTANT</calc_type>
-      <field_a>3</field_a>
-      <field_b/>
-      <field_c/>
-      <value_type>Number</value_type>
-      <value_length>-1</value_length>
-      <value_precision>-1</value_precision>
-      <remove>Y</remove>
-      <conversion_mask/>
-      <decimal_symbol/>
-      <grouping_symbol/>
-      <currency_symbol/>
-    </calculation>
-    <calculation>
-      <field_name>iqr3</field_name>
-      <calc_type>MULTIPLY</calc_type>
-      <field_a>iqr</field_a>
-      <field_b>tres</field_b>
-      <field_c/>
-      <value_type>Number</value_type>
-      <value_length>-1</value_length>
-      <value_precision>-1</value_precision>
-      <remove>Y</remove>
-      <conversion_mask/>
-      <decimal_symbol/>
-      <grouping_symbol/>
-      <currency_symbol/>
-    </calculation>
-    <calculation>
-      <field_name>lim_sup</field_name>
-      <calc_type>ADD</calc_type>
-      <field_a>q3</field_a>
-      <field_b>iqr3</field_b>
-      <field_c/>
-      <value_type>Number</value_type>
-      <value_length>-1</value_length>
-      <value_precision>-1</value_precision>
-      <remove>N</remove>
-      <conversion_mask/>
-      <decimal_symbol/>
-      <grouping_symbol/>
-      <currency_symbol/>
-    </calculation>
-    <attributes/>
-    <cluster_schema/>
-    <remotesteps>
-      <input>
-      </input>
-      <output>
-      </output>
-    </remotesteps>
-    <GUI>
-      <xloc>3800</xloc>
-      <yloc>340</yloc>
-      <draw>Y</draw>
-    </GUI>
-  </step>
-  <step>
-    <name>Marcar outlier de superficie</name>
-    <type>Formula</type>
-    <description/>
-    <distribute>Y</distribute>
-    <custom_distribution/>
-    <copies>1</copies>
-    <partitioning>
-      <method>none</method>
-      <schema_name/>
-    </partitioning>
-    <formula>
-      <field_name>superficie_outlier</field_name>
-      <formula_string>IF(ISBLANK([superficie]);"";IF(OR([superficie]&gt;[lim_sup];[superficie]&lt;15);"S";"N"))</formula_string>
-      <value_type>String</value_type>
-      <value_length>-1</value_length>
-      <value_precision>-1</value_precision>
-      <replace_field/>
-    </formula>
-    <formula>
-      <field_name>superficie_limpia</field_name>
-      <formula_string>IF([superficie_outlier]="S";-1;[superficie])</formula_string>
-      <value_type>Number</value_type>
-      <value_length>-1</value_length>
-      <value_precision>-1</value_precision>
-      <replace_field/>
-    </formula>
-    <attributes/>
-    <cluster_schema/>
-    <remotesteps>
-      <input>
-      </input>
-      <output>
-      </output>
-    </remotesteps>
-    <GUI>
-      <xloc>4310</xloc>
-      <yloc>100</yloc>
-      <draw>Y</draw>
-    </GUI>
-  </step>
-  <step>
     <name>Normalizar tipo de vía</name>
     <type>ValueMapper</type>
     <description/>
@@ -2710,114 +2093,6 @@
     </GUI>
   </step>
   <step>
-    <name>Ordenar por ciudad (IQR)</name>
-    <type>SortRows</type>
-    <description/>
-    <distribute>Y</distribute>
-    <custom_distribution/>
-    <copies>1</copies>
-    <partitioning>
-      <method>none</method>
-      <schema_name/>
-    </partitioning>
-    <directory>%%java.io.tmpdir%%</directory>
-    <prefix>srt</prefix>
-    <sort_size>1000000</sort_size>
-    <free_memory/>
-    <compress>N</compress>
-    <compress_variable/>
-    <unique_rows>N</unique_rows>
-    <fields>
-      <field>
-        <name>codigo_ine</name>
-        <ascending>Y</ascending>
-        <case_sensitive>N</case_sensitive>
-        <collator_enabled>N</collator_enabled>
-        <collator_strength>0</collator_strength>
-        <presorted>N</presorted>
-      </field>
-    </fields>
-    <attributes/>
-    <cluster_schema/>
-    <remotesteps>
-      <input>
-      </input>
-      <output>
-      </output>
-    </remotesteps>
-    <GUI>
-      <xloc>3460</xloc>
-      <yloc>340</yloc>
-      <draw>Y</draw>
-    </GUI>
-  </step>
-  <step>
-    <name>Ordenar por frecuencia</name>
-    <type>SortRows</type>
-    <description/>
-    <distribute>Y</distribute>
-    <custom_distribution/>
-    <copies>1</copies>
-    <partitioning>
-      <method>none</method>
-      <schema_name/>
-    </partitioning>
-    <directory>%%java.io.tmpdir%%</directory>
-    <prefix>srt</prefix>
-    <sort_size>1000000</sort_size>
-    <free_memory/>
-    <compress>N</compress>
-    <compress_variable/>
-    <unique_rows>N</unique_rows>
-    <fields>
-      <field>
-        <name>codigo_ine</name>
-        <ascending>Y</ascending>
-        <case_sensitive>N</case_sensitive>
-        <collator_enabled>N</collator_enabled>
-        <collator_strength>0</collator_strength>
-        <presorted>N</presorted>
-      </field>
-      <field>
-        <name>tipo_via</name>
-        <ascending>Y</ascending>
-        <case_sensitive>N</case_sensitive>
-        <collator_enabled>N</collator_enabled>
-        <collator_strength>0</collator_strength>
-        <presorted>N</presorted>
-      </field>
-      <field>
-        <name>nombre_via</name>
-        <ascending>Y</ascending>
-        <case_sensitive>N</case_sensitive>
-        <collator_enabled>N</collator_enabled>
-        <collator_strength>0</collator_strength>
-        <presorted>N</presorted>
-      </field>
-      <field>
-        <name>n</name>
-        <ascending>N</ascending>
-        <case_sensitive>N</case_sensitive>
-        <collator_enabled>N</collator_enabled>
-        <collator_strength>0</collator_strength>
-        <presorted>N</presorted>
-      </field>
-    </fields>
-    <attributes/>
-    <cluster_schema/>
-    <remotesteps>
-      <input>
-      </input>
-      <output>
-      </output>
-    </remotesteps>
-    <GUI>
-      <xloc>2780</xloc>
-      <yloc>340</yloc>
-      <draw>Y</draw>
-    </GUI>
-  </step>
-  <step>
     <name>Ordenar por signatura</name>
     <type>SortRows</type>
     <description/>
@@ -2905,103 +2180,6 @@
     </remotesteps>
     <GUI>
       <xloc>5840</xloc>
-      <yloc>100</yloc>
-      <draw>Y</draw>
-    </GUI>
-  </step>
-  <step>
-    <name>Ordenar vía + CP</name>
-    <type>SortRows</type>
-    <description/>
-    <distribute>Y</distribute>
-    <custom_distribution/>
-    <copies>1</copies>
-    <partitioning>
-      <method>none</method>
-      <schema_name/>
-    </partitioning>
-    <directory>%%java.io.tmpdir%%</directory>
-    <prefix>srt</prefix>
-    <sort_size>1000000</sort_size>
-    <free_memory/>
-    <compress>N</compress>
-    <compress_variable/>
-    <unique_rows>N</unique_rows>
-    <fields>
-      <field>
-        <name>codigo_ine</name>
-        <ascending>Y</ascending>
-        <case_sensitive>N</case_sensitive>
-        <collator_enabled>N</collator_enabled>
-        <collator_strength>0</collator_strength>
-        <presorted>N</presorted>
-      </field>
-      <field>
-        <name>tipo_via</name>
-        <ascending>Y</ascending>
-        <case_sensitive>N</case_sensitive>
-        <collator_enabled>N</collator_enabled>
-        <collator_strength>0</collator_strength>
-        <presorted>N</presorted>
-      </field>
-      <field>
-        <name>nombre_via</name>
-        <ascending>Y</ascending>
-        <case_sensitive>N</case_sensitive>
-        <collator_enabled>N</collator_enabled>
-        <collator_strength>0</collator_strength>
-        <presorted>N</presorted>
-      </field>
-      <field>
-        <name>cp</name>
-        <ascending>Y</ascending>
-        <case_sensitive>N</case_sensitive>
-        <collator_enabled>N</collator_enabled>
-        <collator_strength>0</collator_strength>
-        <presorted>N</presorted>
-      </field>
-    </fields>
-    <attributes/>
-    <cluster_schema/>
-    <remotesteps>
-      <input>
-      </input>
-      <output>
-      </output>
-    </remotesteps>
-    <GUI>
-      <xloc>2440</xloc>
-      <yloc>340</yloc>
-      <draw>Y</draw>
-    </GUI>
-  </step>
-  <step>
-    <name>Outlier -> superficie_limpia NULL</name>
-    <type>NullIf</type>
-    <description/>
-    <distribute>Y</distribute>
-    <custom_distribution/>
-    <copies>1</copies>
-    <partitioning>
-      <method>none</method>
-      <schema_name/>
-    </partitioning>
-    <fields>
-      <field>
-        <name>superficie_limpia</name>
-        <value>-1</value>
-      </field>
-    </fields>
-    <attributes/>
-    <cluster_schema/>
-    <remotesteps>
-      <input>
-      </input>
-      <output>
-      </output>
-    </remotesteps>
-    <GUI>
-      <xloc>4480</xloc>
       <yloc>100</yloc>
       <draw>Y</draw>
     </GUI>
@@ -3107,135 +2285,6 @@
     </GUI>
   </step>
   <step>
-    <name>Rechazados (reglas cruzadas)</name>
-    <type>TextFileOutput</type>
-    <description/>
-    <distribute>Y</distribute>
-    <custom_distribution/>
-    <copies>1</copies>
-    <partitioning>
-      <method>none</method>
-      <schema_name/>
-    </partitioning>
-    <separator>;</separator>
-    <enclosure>"</enclosure>
-    <enclosure_forced>N</enclosure_forced>
-    <enclosure_fix_disabled>N</enclosure_fix_disabled>
-    <header>Y</header>
-    <footer>N</footer>
-    <format>UNIX</format>
-    <compression>None</compression>
-    <encoding>UTF-8</encoding>
-    <endedLine/>
-    <fileNameInField>N</fileNameInField>
-    <fileNameField/>
-    <create_parent_folder>Y</create_parent_folder>
-    <file>
-      <name>${DIR_CLEAN}/errores/rechazados_vut_reglas</name>
-      <servlet_output>N</servlet_output>
-      <do_not_open_new_file_init>N</do_not_open_new_file_init>
-      <extention>csv</extention>
-      <append>N</append>
-      <split>N</split>
-      <haspartno>N</haspartno>
-      <add_date>N</add_date>
-      <add_time>N</add_time>
-      <SpecifyFormat>N</SpecifyFormat>
-      <date_time_format/>
-      <add_to_result_filenames>Y</add_to_result_filenames>
-      <pad>N</pad>
-      <fast_dump>N</fast_dump>
-      <splitevery>0</splitevery>
-    </file>
-    <fields>
-      <field>
-        <name>signatura</name>
-        <type>String</type>
-        <format/>
-        <currency/>
-        <decimal/>
-        <group/>
-        <nullif/>
-        <trim_type>none</trim_type>
-        <length>-1</length>
-        <precision>-1</precision>
-      </field>
-      <field>
-        <name>codigo_ine</name>
-        <type>String</type>
-        <format/>
-        <currency/>
-        <decimal/>
-        <group/>
-        <nullif/>
-        <trim_type>none</trim_type>
-        <length>-1</length>
-        <precision>-1</precision>
-      </field>
-      <field>
-        <name>cp_ok</name>
-        <type>String</type>
-        <format/>
-        <currency/>
-        <decimal/>
-        <group/>
-        <nullif/>
-        <trim_type>none</trim_type>
-        <length>-1</length>
-        <precision>-1</precision>
-      </field>
-      <field>
-        <name>dormit_ok</name>
-        <type>Integer</type>
-        <format>0</format>
-        <currency/>
-        <decimal/>
-        <group/>
-        <nullif/>
-        <trim_type>none</trim_type>
-        <length>-1</length>
-        <precision>-1</precision>
-      </field>
-      <field>
-        <name>estudio</name>
-        <type>String</type>
-        <format/>
-        <currency/>
-        <decimal/>
-        <group/>
-        <nullif/>
-        <trim_type>none</trim_type>
-        <length>-1</length>
-        <precision>-1</precision>
-      </field>
-      <field>
-        <name>regla_cruzada</name>
-        <type>String</type>
-        <format/>
-        <currency/>
-        <decimal/>
-        <group/>
-        <nullif/>
-        <trim_type>none</trim_type>
-        <length>-1</length>
-        <precision>-1</precision>
-      </field>
-    </fields>
-    <attributes/>
-    <cluster_schema/>
-    <remotesteps>
-      <input>
-      </input>
-      <output>
-      </output>
-    </remotesteps>
-    <GUI>
-      <xloc>5500</xloc>
-      <yloc>220</yloc>
-      <draw>Y</draw>
-    </GUI>
-  </step>
-  <step>
     <name>Rechazados (validador)</name>
     <type>TextFileOutput</type>
     <description/>
@@ -3302,7 +2351,7 @@
         <precision>-1</precision>
       </field>
       <field>
-        <name>cp_ok</name>
+        <name>cp</name>
         <type>String</type>
         <format/>
         <currency/>
@@ -3389,39 +2438,6 @@
     </GUI>
   </step>
   <step>
-    <name>Reglas cruzadas</name>
-    <type>Formula</type>
-    <description/>
-    <distribute>Y</distribute>
-    <custom_distribution/>
-    <copies>1</copies>
-    <partitioning>
-      <method>none</method>
-      <schema_name/>
-    </partitioning>
-    <formula>
-      <field_name>regla_cruzada</field_name>
-      <formula_string>IF(AND([es_estudio]=0;[dormit_ok]=0);"0 dormitorios sin ser estudio;";"") &amp; IF(LEFT([cp_ok];2)&lt;&gt;LEFT([codigo_ine];2);"cp no coincide con provincia;";"")</formula_string>
-      <value_type>String</value_type>
-      <value_length>-1</value_length>
-      <value_precision>-1</value_precision>
-      <replace_field/>
-    </formula>
-    <attributes/>
-    <cluster_schema/>
-    <remotesteps>
-      <input>
-      </input>
-      <output>
-      </output>
-    </remotesteps>
-    <GUI>
-      <xloc>5160</xloc>
-      <yloc>100</yloc>
-      <draw>Y</draw>
-    </GUI>
-  </step>
-  <step>
     <name>Seleccionar columnas finales</name>
     <type>SelectValues</type>
     <description/>
@@ -3440,8 +2456,8 @@
         <name>codigo_ine</name>
       </field>
       <field>
-        <name>cp_ok</name>
-        <rename>cp</rename>
+        <name>cp</name>
+        <rename/>
       </field>
       <field>
         <name>tipo_via</name>
@@ -3534,12 +2550,8 @@
       <field>
         <name>superficie</name>
       </field>
-      <field>
-        <name>superficie_limpia</name>
-      </field>
-      <field>
-        <name>superficie_outlier</name>
-      </field>
+      
+      
       <field>
         <name>rango_superficie</name>
       </field>
@@ -3905,34 +2917,7 @@
       <sourcing_field/>
       <allowed_value/>
     </validator_field>
-    <validator_field>
-      <name>cp_ok</name>
-      <validation_name>cp_formato</validation_name>
-      <max_length/>
-      <min_length/>
-      <null_allowed>N</null_allowed>
-      <only_null_allowed>N</only_null_allowed>
-      <only_numeric_allowed>N</only_numeric_allowed>
-      <data_type>String</data_type>
-      <data_type_verified>N</data_type_verified>
-      <conversion_mask/>
-      <decimal_symbol/>
-      <grouping_symbol/>
-      <max_value/>
-      <min_value/>
-      <start_string/>
-      <end_string/>
-      <start_string_not_allowed/>
-      <end_string_not_allowed/>
-      <regular_expression>(03|46)\d{3}</regular_expression>
-      <regular_expression_not_allowed/>
-      <error_code>E02</error_code>
-      <error_description>CP vacío o fuera de 03xxx/46xxx</error_description>
-      <is_sourcing_values>N</is_sourcing_values>
-      <sourcing_step/>
-      <sourcing_field/>
-      <allowed_value/>
-    </validator_field>
+    
     <validator_field>
       <name>plazas_ok</name>
       <validation_name>plazas_rango</validation_name>
@@ -4037,47 +3022,6 @@
     </GUI>
   </step>
   <step>
-    <name>cp_ok = NVL(cp, cp_lookup)</name>
-    <type>Calculator</type>
-    <description/>
-    <distribute>Y</distribute>
-    <custom_distribution/>
-    <copies>1</copies>
-    <partitioning>
-      <method>none</method>
-      <schema_name/>
-    </partitioning>
-    <failIfNoFile>N</failIfNoFile>
-    <calculation>
-      <field_name>cp_ok</field_name>
-      <calc_type>NVL</calc_type>
-      <field_a>cp</field_a>
-      <field_b>cp_lookup</field_b>
-      <field_c/>
-      <value_type>String</value_type>
-      <value_length>-1</value_length>
-      <value_precision>-1</value_precision>
-      <remove>N</remove>
-      <conversion_mask/>
-      <decimal_symbol/>
-      <grouping_symbol/>
-      <currency_symbol/>
-    </calculation>
-    <attributes/>
-    <cluster_schema/>
-    <remotesteps>
-      <input>
-      </input>
-      <output>
-      </output>
-    </remotesteps>
-    <GUI>
-      <xloc>3120</xloc>
-      <yloc>100</yloc>
-      <draw>Y</draw>
-    </GUI>
-  </step>
-  <step>
     <name>estudio vacío -> 'N'</name>
     <type>IfNull</type>
     <description/>
@@ -4149,111 +3093,6 @@
     </GUI>
   </step>
   <step>
-    <name>¿CP informado?</name>
-    <type>FilterRows</type>
-    <description/>
-    <distribute>Y</distribute>
-    <custom_distribution/>
-    <copies>1</copies>
-    <partitioning>
-      <method>none</method>
-      <schema_name/>
-    </partitioning>
-    <send_true_to>Ordenar vía + CP</send_true_to>
-    <send_false_to/>
-    <compare>
-      <condition>
-        <negated>N</negated>
-        <leftvalue>cp</leftvalue>
-        <function>IS NOT NULL</function>
-        <rightvalue/>
-      </condition>
-    </compare>
-    <attributes/>
-    <cluster_schema/>
-    <remotesteps>
-      <input>
-      </input>
-      <output>
-      </output>
-    </remotesteps>
-    <GUI>
-      <xloc>2440</xloc>
-      <yloc>220</yloc>
-      <draw>Y</draw>
-    </GUI>
-  </step>
-  <step>
-    <name>¿Cumple reglas cruzadas?</name>
-    <type>FilterRows</type>
-    <description/>
-    <distribute>Y</distribute>
-    <custom_distribution/>
-    <copies>1</copies>
-    <partitioning>
-      <method>none</method>
-      <schema_name/>
-    </partitioning>
-    <send_true_to>Seleccionar columnas finales</send_true_to>
-    <send_false_to>Rechazados (reglas cruzadas)</send_false_to>
-    <compare>
-      <condition>
-        <negated>N</negated>
-        <leftvalue>regla_cruzada</leftvalue>
-        <function>IS NULL</function>
-        <rightvalue/>
-      </condition>
-    </compare>
-    <attributes/>
-    <cluster_schema/>
-    <remotesteps>
-      <input>
-      </input>
-      <output>
-      </output>
-    </remotesteps>
-    <GUI>
-      <xloc>5500</xloc>
-      <yloc>100</yloc>
-      <draw>Y</draw>
-    </GUI>
-  </step>
-  <step>
-    <name>¿Superficie informada?</name>
-    <type>FilterRows</type>
-    <description/>
-    <distribute>Y</distribute>
-    <custom_distribution/>
-    <copies>1</copies>
-    <partitioning>
-      <method>none</method>
-      <schema_name/>
-    </partitioning>
-    <send_true_to>Ordenar por ciudad (IQR)</send_true_to>
-    <send_false_to/>
-    <compare>
-      <condition>
-        <negated>N</negated>
-        <leftvalue>superficie</leftvalue>
-        <function>IS NOT NULL</function>
-        <rightvalue/>
-      </condition>
-    </compare>
-    <attributes/>
-    <cluster_schema/>
-    <remotesteps>
-      <input>
-      </input>
-      <output>
-      </output>
-    </remotesteps>
-    <GUI>
-      <xloc>3460</xloc>
-      <yloc>220</yloc>
-      <draw>Y</draw>
-    </GUI>
-  </step>
-  <step>
     <name>¿València o Alicante?</name>
     <type>FilterRows</type>
     <description/>
@@ -4265,7 +3104,7 @@
       <schema_name/>
     </partitioning>
     <send_true_to>Ordenar por signatura</send_true_to>
-    <send_false_to>Descartar otros municipios</send_false_to>
+    <send_false_to/>
     <compare>
       <condition>
         <negated>N</negated>

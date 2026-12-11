@@ -503,16 +503,6 @@
       <enabled>Y</enabled>
     </hop>
     <hop>
-      <from>¿Ciudad? (INE 2078)</from>
-      <to>Descartar otras ciudades (INE 2078)</to>
-      <enabled>Y</enabled>
-    </hop>
-    <hop>
-      <from>¿Año >= 2015? (INE 2078)</from>
-      <to>Descartar &lt; 2015 (INE 2078)</to>
-      <enabled>Y</enabled>
-    </hop>
-    <hop>
       <from>Convertir número (INE 2078)</from>
       <to>Variable -> medida</to>
       <enabled>Y</enabled>
@@ -860,56 +850,6 @@
     </remotesteps>
     <GUI>
       <xloc>2270</xloc>
-      <yloc>220</yloc>
-      <draw>Y</draw>
-    </GUI>
-  </step>
-  <step>
-    <name>Descartar &lt; 2015 (INE 2078)</name>
-    <type>Dummy</type>
-    <description/>
-    <distribute>Y</distribute>
-    <custom_distribution/>
-    <copies>1</copies>
-    <partitioning>
-      <method>none</method>
-      <schema_name/>
-    </partitioning>
-    <attributes/>
-    <cluster_schema/>
-    <remotesteps>
-      <input>
-      </input>
-      <output>
-      </output>
-    </remotesteps>
-    <GUI>
-      <xloc>740</xloc>
-      <yloc>220</yloc>
-      <draw>Y</draw>
-    </GUI>
-  </step>
-  <step>
-    <name>Descartar otras ciudades (INE 2078)</name>
-    <type>Dummy</type>
-    <description/>
-    <distribute>Y</distribute>
-    <custom_distribution/>
-    <copies>1</copies>
-    <partitioning>
-      <method>none</method>
-      <schema_name/>
-    </partitioning>
-    <attributes/>
-    <cluster_schema/>
-    <remotesteps>
-      <input>
-      </input>
-      <output>
-      </output>
-    </remotesteps>
-    <GUI>
-      <xloc>400</xloc>
       <yloc>220</yloc>
       <draw>Y</draw>
     </GUI>
@@ -1838,7 +1778,7 @@
       <schema_name/>
     </partitioning>
     <send_true_to>'.' -> NULL (INE 2078)</send_true_to>
-    <send_false_to>Descartar &lt; 2015 (INE 2078)</send_false_to>
+    <send_false_to/>
     <compare>
       <condition>
         <negated>N</negated>
@@ -1882,7 +1822,7 @@
       <schema_name/>
     </partitioning>
     <send_true_to>Split periodo (INE 2078)</send_true_to>
-    <send_false_to>Descartar otras ciudades (INE 2078)</send_false_to>
+    <send_false_to/>
     <compare>
       <condition>
         <negated>N</negated>

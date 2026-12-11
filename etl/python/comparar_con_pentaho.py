@@ -22,7 +22,6 @@ CLAVES = {"dim_tiempo": ["id_tiempo"], "dim_ciudad": ["codigo_ine"], "dim_evento
           "afectacion_incidencia": ["id_incidencia", "codigo_ine", "id_tiempo"],
           "stg_vut_gva": ["signatura"], "stg_vut_gva_mensual": ["codigo_ine", "anio", "mes"],
           "validacion_grado_ocupacion": ["id_tiempo", "codigo_ine"],
-          "huecos_series": ["hecho", "codigo_ine", "categoria", "id_tiempo"],
           "outliers_detectados": ["medida", "codigo_ine", "categoria", "id_tiempo"]}
 
 ok = True

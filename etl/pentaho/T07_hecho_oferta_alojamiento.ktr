@@ -503,16 +503,6 @@ Las dos ramas se igualan (mismos campos y tipos) y se unen en un solo flujo</not
       <enabled>Y</enabled>
     </hop>
     <hop>
-      <from>¿Ciudad y variable? (INE 2076)</from>
-      <to>Descartar otras ciudades (INE 2076)</to>
-      <enabled>Y</enabled>
-    </hop>
-    <hop>
-      <from>¿Año >= 2015? (INE 2076)</from>
-      <to>Descartar &lt; 2015 (INE 2076)</to>
-      <enabled>Y</enabled>
-    </hop>
-    <hop>
       <from>Leer INE viviendas</from>
       <to>Extraer codigo_ine (INE viviendas)</to>
       <enabled>Y</enabled>
@@ -540,16 +530,6 @@ Las dos ramas se igualan (mismos campos y tipos) y se unen en un solo flujo</not
     <hop>
       <from>'.' -> NULL (INE viviendas)</from>
       <to>Convertir número (INE viviendas)</to>
-      <enabled>Y</enabled>
-    </hop>
-    <hop>
-      <from>¿Ciudad y variable? (INE viviendas)</from>
-      <to>Descartar otras ciudades (INE viviendas)</to>
-      <enabled>Y</enabled>
-    </hop>
-    <hop>
-      <from>¿Año >= 2015? (INE viviendas)</from>
-      <to>Descartar &lt; 2015 (INE viviendas)</to>
       <enabled>Y</enabled>
     </hop>
     <hop>
@@ -872,106 +852,6 @@ Las dos ramas se igualan (mismos campos y tipos) y se unen en un solo flujo</not
     <GUI>
       <xloc>1250</xloc>
       <yloc>820</yloc>
-      <draw>Y</draw>
-    </GUI>
-  </step>
-  <step>
-    <name>Descartar &lt; 2015 (INE 2076)</name>
-    <type>Dummy</type>
-    <description/>
-    <distribute>Y</distribute>
-    <custom_distribution/>
-    <copies>1</copies>
-    <partitioning>
-      <method>none</method>
-      <schema_name/>
-    </partitioning>
-    <attributes/>
-    <cluster_schema/>
-    <remotesteps>
-      <input>
-      </input>
-      <output>
-      </output>
-    </remotesteps>
-    <GUI>
-      <xloc>740</xloc>
-      <yloc>220</yloc>
-      <draw>Y</draw>
-    </GUI>
-  </step>
-  <step>
-    <name>Descartar &lt; 2015 (INE viviendas)</name>
-    <type>Dummy</type>
-    <description/>
-    <distribute>Y</distribute>
-    <custom_distribution/>
-    <copies>1</copies>
-    <partitioning>
-      <method>none</method>
-      <schema_name/>
-    </partitioning>
-    <attributes/>
-    <cluster_schema/>
-    <remotesteps>
-      <input>
-      </input>
-      <output>
-      </output>
-    </remotesteps>
-    <GUI>
-      <xloc>910</xloc>
-      <yloc>940</yloc>
-      <draw>Y</draw>
-    </GUI>
-  </step>
-  <step>
-    <name>Descartar otras ciudades (INE 2076)</name>
-    <type>Dummy</type>
-    <description/>
-    <distribute>Y</distribute>
-    <custom_distribution/>
-    <copies>1</copies>
-    <partitioning>
-      <method>none</method>
-      <schema_name/>
-    </partitioning>
-    <attributes/>
-    <cluster_schema/>
-    <remotesteps>
-      <input>
-      </input>
-      <output>
-      </output>
-    </remotesteps>
-    <GUI>
-      <xloc>400</xloc>
-      <yloc>220</yloc>
-      <draw>Y</draw>
-    </GUI>
-  </step>
-  <step>
-    <name>Descartar otras ciudades (INE viviendas)</name>
-    <type>Dummy</type>
-    <description/>
-    <distribute>Y</distribute>
-    <custom_distribution/>
-    <copies>1</copies>
-    <partitioning>
-      <method>none</method>
-      <schema_name/>
-    </partitioning>
-    <attributes/>
-    <cluster_schema/>
-    <remotesteps>
-      <input>
-      </input>
-      <output>
-      </output>
-    </remotesteps>
-    <GUI>
-      <xloc>570</xloc>
-      <yloc>940</yloc>
       <draw>Y</draw>
     </GUI>
   </step>
@@ -2762,7 +2642,7 @@ Las dos ramas se igualan (mismos campos y tipos) y se unen en un solo flujo</not
       <schema_name/>
     </partitioning>
     <send_true_to>'.' -> NULL (INE 2076)</send_true_to>
-    <send_false_to>Descartar &lt; 2015 (INE 2076)</send_false_to>
+    <send_false_to/>
     <compare>
       <condition>
         <negated>N</negated>
@@ -2806,7 +2686,7 @@ Las dos ramas se igualan (mismos campos y tipos) y se unen en un solo flujo</not
       <schema_name/>
     </partitioning>
     <send_true_to>'.' -> NULL (INE viviendas)</send_true_to>
-    <send_false_to>Descartar &lt; 2015 (INE viviendas)</send_false_to>
+    <send_false_to/>
     <compare>
       <condition>
         <negated>N</negated>
@@ -2850,7 +2730,7 @@ Las dos ramas se igualan (mismos campos y tipos) y se unen en un solo flujo</not
       <schema_name/>
     </partitioning>
     <send_true_to>Split periodo (INE 2076)</send_true_to>
-    <send_false_to>Descartar otras ciudades (INE 2076)</send_false_to>
+    <send_false_to/>
     <compare>
       <condition>
         <negated>N</negated>
@@ -2915,7 +2795,7 @@ Las dos ramas se igualan (mismos campos y tipos) y se unen en un solo flujo</not
       <schema_name/>
     </partitioning>
     <send_true_to>Split periodo (INE viviendas)</send_true_to>
-    <send_false_to>Descartar otras ciudades (INE viviendas)</send_false_to>
+    <send_false_to/>
     <compare>
       <condition>
         <negated>N</negated>
