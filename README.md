@@ -20,11 +20,11 @@ con schema.org y los visualiza.
 7. [Limpieza y carga con Pentaho](#limpieza-y-carga-con-pentaho)
 8. [Datos enlazados (RDF)](#datos-enlazados-rdf)
 9. [Visualizaciones](#visualizaciones)
-10. [Estructura del repositorio](#estructura-del-repositorio)
-11. [Cómo reproducirlo](#cómo-reproducirlo)
-12. [Limitaciones y valores atípicos](#limitaciones-y-valores-atípicos)
-13. [Autoras, licencia y referencias](#autoras)
-
+10. [Indicaciones de uso](#indicaciones-de-uso)
+11. [Limitaciones y valores atípicos](#limitaciones-y-valores-atípicos)
+12. [Alumnos](#alumnos)
+13. [Licencia](#licencia)
+14. [Referencias](#referencias)
 ---
 
 ## Preguntas
