@@ -5,7 +5,7 @@ python rdf/generar_rdf.py    # datos/clean  ->  rdf/salida/fiestas.ttl
 python rdf/validar_rdf.py    # comprobaciones ->  rdf/salida/informe_validacion.md
 ```
 
-Antes hay que ejecutar el job `J00` de Pentaho para tener los CSV de `datos/clean`.
+Los scripts leen los CSV de datos/clean, que ya están en el repositorio (los genera el job J00).
 
 ## Análisis de los datos
 
