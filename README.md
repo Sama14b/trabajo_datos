@@ -123,8 +123,16 @@ Dimensiones comunes: `DIM_TIEMPO` (año, trimestre, mes, temporada), `DIM_CIUDAD
 población, superficie, QID de Wikidata), `DIM_EVENTO` (edición, fechas, duración, si se celebró, QID de
 Wikidata) y `DIM_INCIDENCIA`.
 
-Diseño conceptual, lógico y físico en [`almacen/`](almacen/). Script de creación en MySQL:
-[`etl/sql/diseno_fisico.sql`](etl/sql/diseno_fisico.sql).
+**Modelo conceptual**
+
+![Modelo conceptual del almacén](almacen/mapa_conceptual.png)
+
+**Modelo lógico**
+
+![Modelo lógico del almacén](almacen/mapa_logico.png)
+
+Los diagramas editables (`.drawio`) están en [`almacen/`](almacen/). El diseño físico es el script de
+creación en MySQL [`etl/sql/diseno_fisico.sql`](etl/sql/diseno_fisico.sql).
 
 ## Limpieza y carga con Pentaho
 
@@ -193,16 +201,15 @@ jupyter notebook visualizaciones/visualizaciones.ipynb
 │   │   ├── errores/             Filas rechazadas durante la limpieza
 │   │   └── validacion/          Informes de calidad (T09)
 │   └── clean_python/        Los mismos datos limpios hechos con Python, para comparar
-├── almacen/                 Apartado 3: diagramas conceptual y lógico
+├── almacen/                 Apartado 3: diagramas conceptual y lógico (.drawio y .png)
 ├── etl/                     Apartado 4
 │   ├── pentaho/                 Transformaciones T01–T11 y job J00
 │   ├── python/                  ETL de referencia y script de comparación
 │   ├── sql/                     Diseño físico, vaciado de tablas y consulta de impacto
-│   ├── capturas/                Capturas de la ejecución en Spoon
 │   └── README_ETL.md            Explicación detallada del ETL
-├── rdf/                     Apartado 5: script de tripletas y ficheros .ttl
-├── visualizaciones/         Apartado 6
-├── memoria/                 Apartado 7: memoria en PDF
+├── rdf/                     Apartado 5: scripts de generación y validación
+│   └── salida/                  fiestas.ttl e informe de validación
+├── visualizaciones/         Apartado 6: cuaderno y gráficos (HTML y PNG)
 ├── LICENSE
 ├── requirements.txt         Librerías de Python
 └── README.md
@@ -244,7 +251,7 @@ cada fichero están en `registro_datos.csv`.
   que probablemente es una fecha por defecto: se marcan como dudosas.
 - **Incidencias que alteran las series**: la DANA de octubre de 2024 afectó a Metrovalencia y en marzo de
   2026 hubo huelga en el metro.
-- **Eurostat**: falta enero de 2026 y aún no se han publicado los meses de julio a septiembre de 2026.
+- **Eurostat**: falta enero de 2026 y, en la fecha de descarga, el último mes publicado era junio de 2026.
 - Los datos de población y superficie de Wikidata son los vigentes en la fecha de descarga.
 
 ## Autoras
@@ -271,4 +278,5 @@ cada fichero están en `registro_datos.csv`.
 - Junta Central Fallera. https://www.fallas.com
 - Federació de les Fogueres de Sant Joan. https://hogueras.com
 - schema.org. https://schema.org
-- Candela, G. et al. (2024). *A reproducible framework to publish and reuse Collections as data: the case of the European Literary Bibliography*. https://doi.org/10.5281/zenodo.14106707
+- Candela, G., Rosiński, C. y Margraf, A. (2025). *A reproducible framework to publish and reuse Collections as data: the case of the European Literary Bibliography*. Transformations: A DARIAH Journal. https://transformations.episciences.org/en/articles/14729
+- Candela, G., Escobar, P., Carrasco, R. y Marco-Such, M. (2018). *Migration of a library catalogue into RDA linked open data*. Semantic Web, 9(4), 481-491. http://hdl.handle.net/10045/65427
