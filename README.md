@@ -54,7 +54,7 @@ playa. La ciudad de control descuenta ese efecto de temporada.
 ## Resultados
 
 Impacto en el **sector hotelero**: variación del mes de la fiesta respecto al mes anterior, en la
-ciudad sede menos en la de control. Hemos excluido las ediciones afectadas por eñ COVID ya que no reflejaban realmente el impacto habitual.
+ciudad sede menos en la de control. Hemos excluido las ediciones afectadas por el COVID ya que no reflejaban realmente el impacto habitual.
 
 | Fiesta | Ediciones | Variación en la sede | Variación en el control | Impacto |
 |---|:-:|:-:|:-:|:-:|
@@ -91,7 +91,7 @@ las tablas del INE..
 El trabajo sigue cinco pasos:
 
 * Descarga. Los datos originales del INE, Eurostat, la Generalitat Valenciana y Wikidata se guardan sin modificar en datos/raw/.
-* Limpieza con Pentaho. El job J00_etl_completo.kjb ejecuta en orden las 13 transformaciones (T01–T09b). Limpian, integran y validan los datos y guardan el resultado en datos/clean/.
+* Limpieza con Pentaho. El job J00_etl_completo.kjb ejecuta en orden las 11 transformaciones (T01–T09b). Limpian, integran y validan los datos y guardan el resultado en datos/clean/.
 * Carga en el almacén. Las transformaciones T10 y T11 cargan las 7 dimensiones y los 3 hechos en la base de datos MySQL db_eventos.
 * Datos enlazados. Un script de Python con rdflib transforma los datos limpios en tripletas schema.org, enlazadas con Wikidata (rdf/salida/fiestas.ttl).
 * Visualizaciones. El cuaderno visualizaciones/visualizaciones.ipynb usa los datos limpios para responder a las preguntas del proyecto.
@@ -120,7 +120,7 @@ Wikidata) y `DIM_INCIDENCIA`.
 
 ![Modelo lógico del almacén](almacen/mapa_logico.png)
 
-Los diagramas están en almacen/. El diseño físico se encuentra en etl/sql/diseno_fisico.sql).
+Los diagramas están en almacen/. El diseño físico se encuentra en etl/sql/diseno_fisico.sql.
 
 ## Limpieza y carga con Pentaho
 
@@ -137,7 +137,7 @@ Hay 13 transformaciones (T01–T11; la T03 y la T09 están divididas en dos: T03
 - **Validación**: grado de ocupación calculado frente al del INE, fechas coherentes, pernoctaciones ≥ viajeros,
   reglas del registro de viviendas (*Data validator*) y claves foráneas del almacén al cargar en MySQL.
 
-Para comprobar que Pentaho funciona bien, hemos realizado la misma limpieza también el Python (`etl/python/etl_referencia.py`). En el archivo `comparar_con_pentaho.py` vemos una comparación de las dos salidas y que los 16 ficheros coinciden.
+Para comprobar que Pentaho funciona bien, hemos realizado la misma limpieza también en Python (`etl/python/etl_referencia.py`). En el archivo `comparar_con_pentaho.py` vemos una comparación de las dos salidas y que los 16 ficheros coinciden.
 
 Para entender más en detalle cada transformación, hemos hecho un readme a parte:
 [`etl/README_ETL.md`].
@@ -185,7 +185,7 @@ Los datos originales están en `datos/raw/`.
   celebraron del 1 al 5 de septiembre.
 - **Meses atípicos**: no se borran, porque son datos reales, así que se marcan y se cruzan con las incidencias.
 - **Transporte público de Alicante**: no hemos encontrado datos del tram ni del bus urbano de Alicante. Por eso la movilidad de las dos ciudades solo la comparamos con el
-  aeropuerto, y el metro, y el autobús lo hemos analizado solo en Valencia.
+  aeropuerto, y el metro y el autobús lo hemos analizado solo en Valencia.
 - **Viviendas turísticas**: la estadística del INE no es mensual por lo que no hemos podido medir meses concretos.
 - **Incidencias que alteran las series**: la DANA de 2024 afectó a Metrovalencia y en marzo de
   2026 hubo huelga en el metro.
