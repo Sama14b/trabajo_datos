@@ -182,7 +182,7 @@ limpios del apartado 4 para responder a las preguntas. Cada gráfico se guarda e
 | | Visualización | Datos | Preguntas |
 |---|---|---|---|
 | V1 | [Impacto de cada edición: ciudad sede frente a ciudad de control](visualizaciones/v1_impacto_por_edicion.png) | `datos/clean` | 2 y 5 |
-| V2 | [Evolución mensual 2015–2026 con las fiestas y las incidencias](visualizaciones/v2_evolucion_mensual.png) | `datos/clean` | 1, 3 y 4 |
+| V2 | [Evolución mensual 2015–2026 con las fiestas y las incidencias](visualizaciones/v2_evolucion_mensual.png) | `datos/clean` | 1, 2, 3 y 4 |
 
 ![Impacto de cada edición](visualizaciones/v1_impacto_por_edicion.png)
 
